@@ -141,28 +141,28 @@ The node indicating which Fighter's player quit the game. Displays `QUITTER` abo
 ### var velocity_label_container
 - var velocity_label_container : Node = $VelocityLabelContainer
 
-{{ Missing Description }}
+The node that displays the Fighter's current velocity under them.
 
 
 
 ### var grounded_indicator
 - var grounded_indicator : Node = $GroundedIndicator
 
-{{ Missing Description }}
+The node that has 2 arrows pointing to the ground, indicating the Fighter has been grounded.
 
 
 
 ### var block_frame_label
 - var block_frame_label : Node = $BlockFrameLabel
 
-{{ Missing Description }}
+The node displaying text above the Fighter, indicating what parry timing block needs to be to successfully parry.
 
 
 
 ### var hit_frame_label
 - var hit_frame_label : Node = $HitFrameLabel
 
-{{ Missing Description }}
+The node displaying text above the Fighter, indicating what frame the Fighter will get hit by.
 
 
 
@@ -197,28 +197,28 @@ The node indicating which Fighter's player quit the game. Displays `QUITTER` abo
 ### var damage_taken_modifier
 - var damage_taken_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier of the damage the Fighter will take.
 
 
 
 ### var knockback_taken_modifier
 - var knockback_taken_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier of knockback the Fighter will take.
 
 
 
 ### var di_modifier
 - var di_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier of DI scaling the Fighter can use.
 
 
 
 ### var num_feints
 - var num_feints : int = 2
 
-{{ Missing Description }}
+The amount of Free Cancels the Fighter has access to.
 
 
 
@@ -253,35 +253,35 @@ The node indicating which Fighter's player quit the game. Displays `QUITTER` abo
 ### var global_damage_modifier
 - var global_damage_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier for damage taken for all Fighters. The calculation is separate from the base `damage_taken_modifier`, thus will be applied on top of it.
 
 
 
 ### var global_hitstun_modifier
 - var global_hitstun_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier for hitstun applied to all Fighters.
 
 
 
 ### var global_hitstop_modifier
 - var global_hitstop_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier for hitstop applied to all Fighters.
 
 
 
 ### var min_di_scaling
 - var min_di_scaling : fixed = "1.0"
 
-{{ Missing Description }}
+The minimum multiplier the DI wheel of the Fighter can reach.
 
 
 
 ### var max_di_scaling
 - var max_di_scaling : fixed = "6.0"
 
-{{ Missing Description }}
+The maximum multiplier the DI wheel of the Fighter can reach.
 
 
 
@@ -309,7 +309,7 @@ The node indicating which Fighter's player quit the game. Displays `QUITTER` abo
 ### var opponent
 - var opponent : UNKNOWN_TYPE
 
-{{ Missing Description }}
+Reference to the enemy Fighter.
 
 
 
