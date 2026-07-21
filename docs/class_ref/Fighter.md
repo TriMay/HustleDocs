@@ -15,21 +15,21 @@
 ### var MAX_HEALTH
 - var MAX_HEALTH : int = 1500
 
-{{ Missing Description }}
+The Fighter's maximum health. The UI adds an extra `0` to HP and Damage for visual flare.
 
 
 
 ### var parry_combo_scaling
-- var parry_combo_scaling : UNKNOWN_TYPE = PARRY_COMBO_SCALING
+- var parry_combo_scaling : fixed = PARRY_COMBO_SCALING
 
-{{ Missing Description }}
+The combo-scaling multiplier applied after a normal parry.
 
 
 
 ### var burst_parry_combo_scaling
-- var burst_parry_combo_scaling : UNKNOWN_TYPE = BURST_PARRY_COMBO_SCALING
+- var burst_parry_combo_scaling : fixed = BURST_PARRY_COMBO_SCALING
 
-{{ Missing Description }}
+The combo-scaling multiplier applied after parrying a burst.
 
 
 
@@ -78,63 +78,63 @@
 ### var num_air_movements
 - var num_air_movements : int = 2
 
-{{ Missing Description }}
+The max amount of air options available to the Fighter.
 
 
 
 ### var lose_one_air_option_in_neutral
 - var lose_one_air_option_in_neutral : bool = true
 
-{{ Missing Description }}
+If the Fighter should lose `1` air option in neutral.
 
 
 
 ### var use_air_option_bar
 - var use_air_option_bar : bool = false
 
-{{ Missing Description }}
+If the Fighter should have a bar instead of separate air options.
 
 
 
 ### var air_option_bar_max
 - var air_option_bar_max : int = 100
 
-{{ Missing Description }}
+The Fighter's air option bar's max value.
 
 
 
 ### var air_option_bar
 - var air_option_bar : int = 0
 
-{{ Missing Description }}
+The starting value of the Fighter's air option bar.
 
 
 
 ### var air_option_bar_name
 - var air_option_bar_name : String = "Air Options"
 
-{{ Missing Description }}
+The text UI displaying air options.
 
 
 
 ### var you_label
 - var you_label : Node = $YouLabel
 
-{{ Missing Description }}
+The node indicating which Fighter you control. Displays `You` above the Fighter.
 
 
 
 ### var actionable_label
 - var actionable_label : Node = $ActionableLabel
 
-{{ Missing Description }}
+The node displaying the number of frames until the Fighter is actionable.
 
 
 
 ### var quitter_label
 - var quitter_label : Node = $"%QuitterLabel"
 
-{{ Missing Description }}
+The node indicating which Fighter's player quit the game. Displays `QUITTER` above the left Fighter.
 
 
 
