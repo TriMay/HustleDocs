@@ -433,9 +433,9 @@ Reference to the enemy Fighter.
 
 
 ### var applied_style
-- var applied_style : UNKNOWN_TYPE = null
+- var applied_style : Dictionary = null
 
-{{ Missing Description }}
+Contains a dictionary of the Fighter's style data (if equipped).
 
 
 
@@ -463,7 +463,7 @@ Reference to the enemy Fighter.
 ### var touching_wall
 - var touching_wall : bool = false
 
-{{ Missing Description }}
+Whether or not the Fighter is currently next to either wall.
 
 
 
@@ -477,7 +477,7 @@ Reference to the enemy Fighter.
 ### var touch_of_death
 - var touch_of_death : bool = true
 
-{{ Missing Description }}
+Whether or not the Fighter defeated the [opponent](#var-opponent) in one combo. Becomes false once combo resets, and the [opponent](#var-opponent) is still alive.
 
 
 
@@ -498,14 +498,14 @@ Reference to the enemy Fighter.
 ### var colliding_with_opponent
 - var colliding_with_opponent : bool = true
 
-{{ Missing Description }}
+Becomes `true` when the Fighter's `hurtbox` is overlapping with the [opponent](#var-opponent)'s `hurtbox`.
 
 
 
 ### var air_movements_left
 - var air_movements_left : int = 0
 
-{{ Missing Description }}
+The current amount of air options the Fighter has access to. Becomes [num_air_movements](#var-num_air_movements) once the Fighter becomes grounded.
 
 
 
@@ -533,14 +533,14 @@ Reference to the enemy Fighter.
 ### var got_parried
 - var got_parried : bool = false
 
-{{ Missing Description }}
+Becomes `true` when the [opponent](#var-opponent) perfect parries any of the Fighter's attacks.
 
 
 
 ### var got_blocked
 - var got_blocked : bool = false
 
-{{ Missing Description }}
+Unlike `got_parried`, becomes `true` when the [opponent](#var-opponent) blocks any of the Fighter's attacks.
 
 
 
@@ -652,7 +652,7 @@ Reference to the enemy Fighter.
 ### var hp
 - var hp : int = 0
 
-{{ Missing Description }}
+The Fighter's current health. The UI adds an extra `0` to HP and Damage for visual flare. Becomes [MAX_HEALTH](#var-MAX_HEALTH) at the start of the game.
 
 
 
