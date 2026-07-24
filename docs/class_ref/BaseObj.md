@@ -17,8 +17,8 @@ Class containing functionality that both [``Fighter``](class_ref/Fighter) and [`
 
 The id of the object. Decides which player owns what.
 
-id = 1: Player 1
-id = 2: Player 2
+- id = 1: Player 1
+- id = 2: Player 2
 
 
 
@@ -94,14 +94,14 @@ Allows this object to interact with other objects of the same id
 ### var has_projectile_parry_window
 - var has_projectile_parry_window : bool = true
 
-{{ Missing Description }}
+Decides if the object can be parried within the first 3 frames of a turn. Only works if the object is a projectile. 
 
 
 
 ### var always_parriable
 - var always_parriable : bool = false
 
-{{ Missing Description }}
+Makes this object always parriable. Only works if the object is a projectile.
 
 
 
@@ -157,7 +157,7 @@ Direct reference to this object's "Flip" node
 ### var debug_label
 - var debug_label : Node
 
-{{ Missing Description }}
+A label that displays a list of useful debug info while in the debug build of the game. Press `Ctrl + D` while in a match to display them.
 
 
 
@@ -178,7 +178,7 @@ Accounts for the current width of the stage. `stage_width` accounts for the widt
 ### var ceiling_height
 - var ceiling_height : int = 0
 
-{{ Missing Description }}
+Accounts for the current height if the stage. When checking for the height, be sure to also check for [`has_ceiling`](#var-has_ceiling), as it does not account for a stage with no ceiling.
 
 
 
@@ -229,42 +229,42 @@ The name of this object stored in-game when created.
 ### var current_tick
 - var current_tick : int = 0
 
-{{ Missing Description }}
+The amount of frames since this object was created. `current_tick` on prediction ghosts will always start at 0 on creation.
 
 
 
 ### var game_tick
 - var game_tick : int = 0
 
-{{ Missing Description }}
+The amount of frames since the start of the match.
 
 
 
 ### var hitlag_ticks
 - var hitlag_ticks : int = 0
 
-{{ Missing Description }}
+The amount of hitlag in frames this object has left.
 
 
 
 ### var combo_count
 - var combo_count : int = 0
 
-{{ Missing Description }}
+The current combo count of the object. Although every object has access to it, only [Fighter](class_ref/Fighter) objects use it.
 
 
 
 ### var gravity_enabled
 - var gravity_enabled : bool = true
 
-{{ Missing Description }}
+A match setting that determines if gravity should be considered for that game.
 
 
 
 ### var last_hit_frame
 - var last_hit_frame : int = 0
 
-{{ Missing Description }}
+Gets set to the current value of [`current_tick`](#var-current_tick) on hit when [_on_hit_something()](#func-_on_hit_something) is called.
 
 
 
@@ -313,8 +313,7 @@ Is `true` if this object was created in the predictions as an afterimage.
 ### var fixed
 - var fixed : FixedMath = FixedMath.new()
 
-{{ Missing Description }}
-
+Allows access to the [FixedMath](class_ref/FixedMath) library of functions.
 
 
 ### var native
@@ -341,21 +340,21 @@ Is `true` if this object was created in the predictions as an afterimage.
 ### var invulnerable
 - var invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all attacks.
 
 
 
 ### var grounded_attack_immune
 - var grounded_attack_immune : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all grounded attacks.
 
 
 
 ### var aerial_attack_immune
 - var aerial_attack_immune : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all aerial attacks.
 
 
 
@@ -369,7 +368,7 @@ Is `true` if this object was created in the predictions as an afterimage.
 ### var last_object_hit
 - var last_object_hit : String = ""
 
-{{ Missing Description }}
+Gets set to the object's name that was hit when [_on_hit_something()](#func-_on_hit_something) is called.
 
 
 
@@ -383,28 +382,30 @@ Is `true` if this object was created in the predictions as an afterimage.
 ### var projectile_invulnerable
 - var projectile_invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all projectiles, ignored if [`immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-immunity_susceptible) is `true`.
 
 
 
 ### var throw_invulnerable
 - var throw_invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all throwboxes.
 
 
 
 ### var roll_projectile_invulnerable
 - var roll_projectile_invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all projectiles while \*rolling, ignored if [`roll_immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-roll_immunity_susceptible) is `true`.
+
+**NOTE:** The object does not actually need to be rolling, [`projectile_invulnerable`](#var-projectile_invulnerable) just needs to be `true`.
 
 
 
 ### var state_variables
 - var state_variables : Array = ["id", "roll_projectile_invulnerable", "grounded_attack_immune", "game_tick", "match_seed", "aerial_attack_immune", "last_object_hit", "can_update_sprite", "last_hit_frame", "damages_own_team", "ceiling_height", "has_ceiling", "has_projectile_parry_window", "always_parriable", "use_platforms", "gravity", "ground_friction", "air_friction", "max_ground_speed", "max_air_speed", "max_fall_speed", "projectile_invulnerable", "gravity_enabled", "default_hurtbox", "throw_invulnerable", "creator_name", "name", "obj_name", "stage_width", "hitlag_ticks", "combo_count", "invulnerable", "current_tick", "disabled", "state_interruptable", "state_hit_cancellable"]
 
-{{ Missing Description }}
+A list of variables that will automatically get copied to predictions.
 
 
 
@@ -446,7 +447,7 @@ Is `true` if this object was created in the predictions as an afterimage.
 ### var objs_map
 - var objs_map : Dictionary = {
 
-A list of all objects spawned during a game. Starts off only containing the fighter objects as 'P1' and 'P2', then every other object as '3', '4', etc.
+A list of all objects spawned during a game. Starts off only containing the [Fighter](class_ref/Fighter) objects as 'P1' and 'P2', then every other object as '3', '4', etc.
 
 
 
