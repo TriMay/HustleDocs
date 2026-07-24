@@ -85,7 +85,7 @@ The max amount of air options available to the Fighter.
 ### var lose_one_air_option_in_neutral
 - var lose_one_air_option_in_neutral : bool = true
 
-If the Fighter should lose `1` air option in neutral.
+If the Fighter should lose `1` air option in neutral. That air option will return once the Fighter is in combo.
 
 
 
@@ -414,7 +414,7 @@ Reference to the enemy Fighter.
 ### var game_over
 - var game_over : bool = false
 
-{{ Missing Description }}
+Tracks when the game has concluded. Becomes `true` once either player's [hp](#var-hp) reaches `0`.
 
 
 
@@ -554,7 +554,7 @@ Unlike `got_parried`, becomes `true` when the [opponent](#var-opponent) blocks a
 ### var di_enabled
 - var di_enabled : bool = true
 
-{{ Missing Description }}
+A match setting of whether or not the Fighter has access to the DI Wheel.
 
 
 
@@ -575,14 +575,14 @@ Unlike `got_parried`, becomes `true` when the [opponent](#var-opponent) blocks a
 ### var turbo_mode
 - var turbo_mode : bool = false
 
-{{ Missing Description }}
+A match setting of whether or not the Fighters can hitcancel on most of their attacks.
 
 
 
 ### var extremely_turbo_mode
 - var extremely_turbo_mode : bool = false
 
-{{ Missing Description }}
+A match setting where along having the effects of [turbo_mode](#var-turbo_mode), also gives the Fighters access to all moves that they can have.
 
 
 
@@ -596,7 +596,7 @@ Unlike `got_parried`, becomes `true` when the [opponent](#var-opponent) blocks a
 ### var one_hit_ko
 - var one_hit_ko : bool = false
 
-{{ Missing Description }}
+A match setting where both Fighter's [MAX_HEALTH](#var-MAX_HEALTH) to `1`.
 
 
 
@@ -729,7 +729,7 @@ The Fighter's current health. The UI adds an extra `0` to HP and Damage for visu
 ### var turn_frames
 - var turn_frames : int = 0
 
-{{ Missing Description }}
+How many frames it has been since the last turn pick. Resets back to `0` when either Fighter is picking a move.
 
 
 
