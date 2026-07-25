@@ -589,7 +589,7 @@ A match setting where along having the effects of [turbo_mode](#var-turbo_mode),
 ### var infinite_resources
 - var infinite_resources : bool = false
 
-{{ Missing Description }}
+A match setting where both Fighters have infinite [super_meter](#var-super_meter), [supers_available](#var-supers_available), and [air_movements_left](#var-air_movements_left).
 
 
 
@@ -666,7 +666,7 @@ The Fighter's current health. The UI adds an extra `0` to HP and Damage for visu
 ### var supers_available
 - var supers_available : int = 0
 
-{{ Missing Description }}
+The Fighter's current super level. Can't go higher than [MAX_SUPERS](#var-MAX_SUPERS).
 
 
 
