@@ -666,7 +666,7 @@ The Fighter's current health. The UI adds an extra `0` to HP and Damage for visu
 ### var supers_available
 - var supers_available : int = 0
 
-The Fighter's current super level. Can't go higher than [MAX_SUPERS](#var-MAX_SUPERS).
+The Fighter's current super level. Can't go higher than [MAX_SUPERS](#const-MAX_SUPERS).
 
 
 
