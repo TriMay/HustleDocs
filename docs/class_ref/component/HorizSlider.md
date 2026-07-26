@@ -15,42 +15,42 @@
 ### var default
 - var default : Node = $Direction.value
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var centered
-- var centered : bool = true
+- export var centered : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var apply_top_node_range
-- var apply_top_node_range : bool = false
+- export var apply_top_node_range : bool = false
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var min_value
-- var min_value : int = 0
+- export var min_value : int = 0
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var max_value
-- var max_value : int = 100
+- export var max_value : int = 100
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var buffer_value_changed
 - var buffer_value_changed : bool = false
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
@@ -61,42 +61,42 @@
 ### func _input
 - func _input(event:InputEvent)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func _ready
 - func _ready()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func on_value_changed
 - func on_value_changed(value)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func _process
 - func _process(_delta)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_value
 - func get_value() -> int
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_data
 - func get_data() -> Dictionary
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
@@ -107,7 +107,7 @@
 ### signal data_changed
 - signal data_changed()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 

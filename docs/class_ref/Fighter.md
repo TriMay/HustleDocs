@@ -48,70 +48,84 @@
 
 
 ### var _c_NEW_MODDED_CHARACTERS_IMPORTANT
-- var _c_NEW_MODDED_CHARACTERS_IMPORTANT : int = 0
+- export var _c_NEW_MODDED_CHARACTERS_IMPORTANT : int = 0
 
 {{ Missing Description }}
 
 
 
 ### var _c_ENABLE_THIS_SETTING_IF_YOU_WANT_CONSISTENCY_WITH_THE_BASE_CAST
-- var _c_ENABLE_THIS_SETTING_IF_YOU_WANT_CONSISTENCY_WITH_THE_BASE_CAST : int = 0
+- export var _c_ENABLE_THIS_SETTING_IF_YOU_WANT_CONSISTENCY_WITH_THE_BASE_CAST : int = 0
 
 {{ Missing Description }}
 
 
 
 ### var enable_extra_aesthetic_hitstop
-- var enable_extra_aesthetic_hitstop : bool = false
+- export var enable_extra_aesthetic_hitstop : bool = false
 
 {{ Missing Description }}
 
 
 
 ### var _c_THANK_YOU
-- var _c_THANK_YOU : int = 0
+- export var _c_THANK_YOU : int = 0
 
 {{ Missing Description }}
 
 
 
 ### var num_air_movements
-- var num_air_movements : int = 2
+- export var num_air_movements : int = 2
 
 {{ Missing Description }}
 
 
 
 ### var lose_one_air_option_in_neutral
-- var lose_one_air_option_in_neutral : bool = true
+- export var lose_one_air_option_in_neutral : bool = true
 
 {{ Missing Description }}
 
 
 
 ### var use_air_option_bar
-- var use_air_option_bar : bool = false
+- export var use_air_option_bar : bool = false
 
 {{ Missing Description }}
 
 
 
 ### var air_option_bar_max
-- var air_option_bar_max : int = 100
+- export var air_option_bar_max : int = 100
 
 {{ Missing Description }}
 
 
 
 ### var air_option_bar
-- var air_option_bar : int = 0
+- export var air_option_bar : int = 0
 
 {{ Missing Description }}
 
 
 
 ### var air_option_bar_name
-- var air_option_bar_name : String = "Air Options"
+- export var air_option_bar_name : String = "Air Options"
+
+{{ Missing Description }}
+
+
+
+### var air_option_bar_name
+- export var character_portrait1 : Texture = null
+
+{{ Missing Description }}
+
+
+
+### var air_option_bar_name
+- export var character_portrait2 : Texture = null
 
 {{ Missing Description }}
 
@@ -194,57 +208,71 @@
 
 
 
+### var player_info_scene
+- export var player_info_scene : PackedScene = null
+
+{{ Missing Description }}
+
+
+
+### var player_extra_params_scene
+- export var player_extra_params_scene : PackedScene = null
+
+{{ Missing Description }}
+
+
+
 ### var damage_taken_modifier
-- var damage_taken_modifier : fixed = "1.0"
+- export var damage_taken_modifier : fixed = "1.0"
 
 {{ Missing Description }}
 
 
 
 ### var knockback_taken_modifier
-- var knockback_taken_modifier : fixed = "1.0"
+- export var knockback_taken_modifier : fixed = "1.0"
 
 {{ Missing Description }}
 
 
 
 ### var di_modifier
-- var di_modifier : fixed = "1.0"
+- export var di_modifier : fixed = "1.0"
 
 {{ Missing Description }}
 
 
 
 ### var num_feints
-- var num_feints : int = 2
+- export var num_feints : int = 2
 
 {{ Missing Description }}
 
 
 
 ### var use_extra_color_1
-- var use_extra_color_1 : bool = false
+- export var use_extra_color_1 : bool = false
 
 {{ Missing Description }}
 
 
 
 ### var extra_color_1
-- var extra_color_1 : CALLS:Color = Color("ff00ff")
+- export var extra_color_1 : Color = Color("ff00ff")
 
 {{ Missing Description }}
 
 
 
 ### var use_extra_color_2
-- var use_extra_color_2 : bool = false
+- export var use_extra_color_2 : bool = false
 
 {{ Missing Description }}
 
 
 
 ### var extra_color_2
-- var extra_color_2 : CALLS:Color = Color("ff00ff")
+- export var extra_color_2 : Color = Color("ff00ff")
 
 {{ Missing Description }}
 
@@ -2891,14 +2919,14 @@
 
 
 ### const P1_COLOR
-- const P1_COLOR : CALLS:Color = Color("aca2ff")
+- const P1_COLOR : Color = Color("aca2ff")
 
 {{ Missing Description }}
 
 
 
 ### const P2_COLOR
-- const P2_COLOR : CALLS:Color = Color("ff7a81")
+- const P2_COLOR : Color = Color("ff7a81")
 
 {{ Missing Description }}
 

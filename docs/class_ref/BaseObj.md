@@ -5,7 +5,9 @@
 - scene "res://obj/BaseObj.tscn"
 - version 1.10.0
 
-Class containing functionality that both [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile) use.\n\n_**Note:** This class is missing functionality that is added by [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile).  Despite its name, all game objects that are not Fighters should extend [``BaseProjectile``](class_ref/BaseProjectile), not BaseObj directly._
+Class containing functionality that both [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile) use.
+
+_**Note:** This class is missing functionality that is added by [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile).  Despite its name, all game objects that are not Fighters should extend [``BaseProjectile``](class_ref/BaseProjectile), not BaseObj directly._
 
 
 
@@ -13,7 +15,7 @@ Class containing functionality that both [``Fighter``](class_ref/Fighter) and [`
 ## Property Descriptions
 
 ### var id
-- var id : int = 1
+- export var id : int = 1
 
 The id of the object. Decides which player owns what.
 
@@ -23,21 +25,21 @@ The id of the object. Decides which player owns what.
 
 
 ### var dummy
-- var dummy : bool = false
+- export var dummy : bool = false
 
 {{ Missing Description }}
 
 
 
 ### var _c_MovementAttributes
-- var _c_MovementAttributes : int = 0
+- export var _c_MovementAttributes : int = 0
 
 {{ Missing Description }}
 
 
 
 ### var gravity
-- var gravity : String = "0.8"
+- export var gravity : String = "0.8"
 
 The speed in which this object falls while airborne
 
@@ -46,7 +48,7 @@ Only takes effect while in a state with [`apply_grav`](class_ref/ObjectState.md?
 
 
 ### var ground_friction
-- var ground_friction : String = "2.5"
+- export var ground_friction : String = "2.5"
 
 The amount of speed this object lose per tick while grounded, scaled by how close it is to max speed. (e.g. while at half of max speed, half of this variables value takes effect)
 
@@ -55,7 +57,7 @@ Only takes effect while in a state with [`apply_fric`](class_ref/ObjectState.md?
 
 
 ### var air_friction
-- var air_friction : String = "0.2"
+- export var air_friction : String = "0.2"
 
 The amount of speed this object lose per tick while aerial, scaled by how close it is to max speed. (e.g. while at half of max speed, half of this variables value takes effect)
 
@@ -64,49 +66,56 @@ Only takes effect while in a state with [`apply_fric`](class_ref/ObjectState.md?
 
 
 ### var max_ground_speed
-- var max_ground_speed : String = "15"
+- export var max_ground_speed : String = "15"
 
 The maximum speed this object's x velocity will be clamped to while grounded
 
 
 
 ### var max_air_speed
-- var max_air_speed : String = "10"
+- export var max_air_speed : String = "10"
 
 The maximum speed this object's x velocity will be clamped to while airborne
 
 
 
 ### var max_fall_speed
-- var max_fall_speed : String = "15"
+- export var max_fall_speed : String = "15"
+
+{{ Missing Description }}
+
+
+
+### var extra_state_variables
+- export var extra_state_variables : String = ""
 
 The maximum speed this object's y velocity will be clamped to while falling
 
 
 
 ### var damages_own_team
-- var damages_own_team : bool = false
+- export var damages_own_team : bool = false
 
 Allows this object to interact with other objects of the same id
 
 
 
 ### var has_projectile_parry_window
-- var has_projectile_parry_window : bool = true
+- export var has_projectile_parry_window : bool = true
 
 Decides if the object can be parried within the first 3 frames of a turn. Only works if the object is a projectile. 
 
 
 
 ### var always_parriable
-- var always_parriable : bool = false
+- export var always_parriable : bool = false
 
 Makes this object always parriable. Only works if the object is a projectile.
 
 
 
 ### var throw_positions
-- var throw_positions : Dictionary = {}
+- export var throw_positions : Dictionary = {}
 
 {{ Missing Description }}
 
@@ -512,14 +521,14 @@ A list of all objects spawned during a game. Starts off only containing the [`Fi
 
 
 ### func get_p1
-- func get_p1() -> CALLS:obj_from_name
+- func get_p1() -> Fighter
 
 Returns the [`Fighter`](class_ref/Fighter) object with an id of 1
 
 
 
 ### func get_p2
-- func get_p2() -> CALLS:obj_from_name
+- func get_p2() -> Fighter
 
 Returns the [`Fighter`](class_ref/Fighter) object with an id of 2
 
@@ -1229,7 +1238,7 @@ Sets an object's position relative to the stage. For setting position relative t
 
 
 ### func get_object_dir
-- func get_object_dir(obj) -> CALLS:get_facing_int
+- func get_object_dir(obj) -> int
 
 Returns  1 or -1 if [`obj`](class_ref/BaseObj) is to the right or left of this object respectively.
 
@@ -1492,7 +1501,7 @@ Returns the distance from this object to `object` as a [`fixed number string`](c
 
 
 ### func get_current_limb_sprite_node_for
-- func get_current_limb_sprite_node_for(_limb_name:String) -> CALLS:get_current_limb_sprite_node
+- func get_current_limb_sprite_node_for(_limb_name:String) -> Texture
 
 {{ Missing Description }}
 

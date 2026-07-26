@@ -13,7 +13,7 @@
 ## Property Descriptions
 
 ### var display_offset
-- var display_offset : Vector2 = Vector2()
+- export var display_offset : Vector2 = Vector2()
 
 *Unused.*
 
@@ -36,7 +36,7 @@ Direct reference to the Action Menu
 ### var state
 - var state : CharacterState = null
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
@@ -81,7 +81,7 @@ Called by the Action Menu when the player selects the state that owns this Actio
 ### func on_data_changed
 - func on_data_changed()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
