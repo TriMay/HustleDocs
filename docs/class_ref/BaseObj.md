@@ -250,7 +250,7 @@ The amount of hitlag in frames this object has left.
 ### var combo_count
 - var combo_count : int = 0
 
-The current combo count of the object. Although every object has access to it, only [Fighter](class_ref/Fighter) objects use it.
+The current combo count of the object. Although every object has access to it, only [`Fighter`](class_ref/Fighter) objects use it.
 
 
 
@@ -264,7 +264,7 @@ A match setting that determines if gravity should be considered for that game.
 ### var last_hit_frame
 - var last_hit_frame : int = 0
 
-Gets set to the current value of [`current_tick`](#var-current_tick) on hit when [_on_hit_something()](#func-_on_hit_something) is called.
+Gets set to the current value of [`current_tick`](#var-current_tick) on hit when [`_on_hit_something()`](#func-_on_hit_something) is called.
 
 
 
@@ -313,7 +313,7 @@ Is `true` if this object was created in the predictions as an afterimage.
 ### var fixed
 - var fixed : FixedMath = FixedMath.new()
 
-Allows access to the [FixedMath](class_ref/FixedMath) library of functions.
+Allows access to the [`FixedMath`](class_ref/FixedMath) library of functions.
 
 
 ### var native
@@ -340,21 +340,21 @@ Allows access to the [FixedMath](class_ref/FixedMath) library of functions.
 ### var invulnerable
 - var invulnerable : bool = false
 
-Makes this object invulnerable to all attacks.
+Makes this object invulnerable to all attacks. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var grounded_attack_immune
 - var grounded_attack_immune : bool = false
 
-Makes this object invulnerable to all grounded attacks.
+Makes this object invulnerable to all grounded attacks. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var aerial_attack_immune
 - var aerial_attack_immune : bool = false
 
-Makes this object invulnerable to all aerial attacks.
+Makes this object invulnerable to all aerial attacks. Automatically gets set to `false` at the end of a state.
 
 
 
@@ -368,7 +368,7 @@ Makes this object invulnerable to all aerial attacks.
 ### var last_object_hit
 - var last_object_hit : String = ""
 
-Gets set to the object's name that was hit when [_on_hit_something()](#func-_on_hit_something) is called.
+Gets set to the object's name that was hit when [`_on_hit_something()`](#func-_on_hit_something) is called.
 
 
 
@@ -382,21 +382,21 @@ Gets set to the object's name that was hit when [_on_hit_something()](#func-_on_
 ### var projectile_invulnerable
 - var projectile_invulnerable : bool = false
 
-Makes this object invulnerable to all projectiles, ignored if [`immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-immunity_susceptible) is `true`.
+Makes this object invulnerable to all projectiles, ignored if [`immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-immunity_susceptible) is `true`.  Automatically gets set to `false` at the end of a state.
 
 
 
 ### var throw_invulnerable
 - var throw_invulnerable : bool = false
 
-Makes this object invulnerable to all throwboxes.
+Makes this object invulnerable to all throwboxes.  Automatically gets set to `false` at the end of a state.
 
 
 
 ### var roll_projectile_invulnerable
 - var roll_projectile_invulnerable : bool = false
 
-Makes this object invulnerable to all projectiles while \*rolling, ignored if [`roll_immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-roll_immunity_susceptible) is `true`.
+Makes this object invulnerable to all projectiles while \*rolling, ignored if [`roll_immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-roll_immunity_susceptible) is `true`.  Automatically gets set to `false` at the end of a state.
 
 **NOTE:** The object does not actually need to be rolling, [`projectile_invulnerable`](#var-projectile_invulnerable) just needs to be `true`.
 
@@ -447,7 +447,7 @@ A list of variables that will automatically get copied to predictions.
 ### var objs_map
 - var objs_map : Dictionary = {
 
-A list of all objects spawned during a game. Starts off only containing the [Fighter](class_ref/Fighter) objects as 'P1' and 'P2', then every other object as '3', '4', etc.
+A list of all objects spawned during a game. Starts off only containing the [`Fighter`](class_ref/Fighter) objects as 'P1' and 'P2', then every other object as '3', '4', etc.
 
 
 
@@ -514,14 +514,14 @@ A list of all objects spawned during a game. Starts off only containing the [Fig
 ### func get_p1
 - func get_p1() -> CALLS:obj_from_name
 
-Returns the [Fighter](class_ref/Fighter) object with an id of 1
+Returns the [`Fighter`](class_ref/Fighter) object with an id of 1
 
 
 
 ### func get_p2
 - func get_p2() -> CALLS:obj_from_name
 
-Returns the [Fighter](class_ref/Fighter) object with an id of 2
+Returns the [`Fighter`](class_ref/Fighter) object with an id of 2
 
 
 
@@ -542,7 +542,7 @@ Returns the [Fighter](class_ref/Fighter) object with an id of 2
 ### func play_sound
 - func play_sound(sound_name)
 
-Plays the sound from [sounds](#var-sounds) with a matching `sound_name`. Does nothing if that sound does not exist.
+Plays the sound from [`sounds`](#var-sounds) with a matching `sound_name`. Does nothing if that sound does not exist.
 
 **Note:** Add AudioStreamPlayer or AudioStreamPlayer2D child nodes to the object's "Sounds" node to populate the list with each node's name.
 
@@ -551,7 +551,7 @@ Plays the sound from [sounds](#var-sounds) with a matching `sound_name`. Does no
 ### func stop_sound
 - func stop_sound(sound_name)
 
-Stops the sound from [sounds](#var-sounds) with a matching `sound_name` from playing. 
+Stops the sound from [`sounds`](#var-sounds) with a matching `sound_name` from playing. 
 
 
 
@@ -593,14 +593,14 @@ Stops the sound from [sounds](#var-sounds) with a matching `sound_name` from pla
 ### func current_state
 - func current_state() -> ObjectState
 
-Gets the object's current state.
+Gets this object's current state.
 
 
 
 ### func is_otg
 - func is_otg() -> bool
 
-Checks if the object's current state is "Knockdown" or "HardKnockdown".
+Checks if this object's current state is "Knockdown" or "HardKnockdown".
 
 
 
@@ -642,14 +642,19 @@ Checks if the object's current state is "Knockdown" or "HardKnockdown".
 ### func change_state
 - func change_state(state_name, state_data=null, enter:bool=true, exit:bool=true)
 
-{{ Missing Description }}
+Changes the objects state to `state_name`. `state_name` must match the name of an existing state node otherwise it will throw an error.
+*Specifically : "you tried to enter a state that doesn't exist, CHUMP"*
+
+- `state_data`: Passes any extra data onto the new state. Can be accessed by using [`data`](class_ref/StateInterface.md?id=var-data) in the state.
+- `enter`: Should it call [`_enter()`](class_ref/StateInterface.md?id=func-_enter) on the new state?
+- `exit`: Should it call [`_exit()`](class_ref/StateInterface.md?id=func-_exit) on the old state?
 
 
 
 ### func obj_from_name
 - func obj_from_name(name) -> BaseObj
 
-{{ Missing Description }}
+Returns the object with a matching `name`. If no such object exists or that object is [`disabled`](#var-disabled), it will return `null` instead.
 
 
 
@@ -670,7 +675,7 @@ Checks if the object's current state is "Knockdown" or "HardKnockdown".
 ### func can_be_thrown
 - func can_be_thrown() -> bool
 
-{{ Missing Description }}
+Checks if the object can be thrown. Returns [`!throw_invulnerable`](#var-throw_invulnerable).
 
 
 
@@ -705,7 +710,7 @@ Checks if the object's current state is "Knockdown" or "HardKnockdown".
 ### func get_hitbox_x_dir
 - func get_hitbox_x_dir(hitbox) -> fixed
 
-{{ Missing Description }}
+Returns a [`fixed number string`](class_ref/FixedMath) of `dir_x`multiplied by `hitbox` facing.
 
 
 
@@ -775,13 +780,13 @@ Gets the current facing of the object and returns it as a string `"Left"` or `"R
 ### func get_opponent
 - func get_opponent() -> Fighter
 
-Gets the [Fighter](class_ref/Fighter) object with the opposing id of this object.
+Gets the [`Fighter`](class_ref/Fighter) object with the opposing id of this object.
 
 
 ### func get_fighter
 - func get_fighter() -> Fighter
 
-Gets the [Fighter](class_ref/Fighter) object with the same id as this object.
+Gets the [`Fighter`](class_ref/Fighter) object with the same id as this object.
 
 
 
@@ -802,7 +807,7 @@ Gets the [Fighter](class_ref/Fighter) object with the same id as this object.
 ### func obj_distance
 - func obj_distance(obj) -> fixed
 
-{{ Missing Description }}
+Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath). Identical to [`distance_to()`](#func-distance_to)
 
 
 
@@ -861,84 +866,84 @@ Spawns an object
 ### func start_throw_invulnerability
 - func start_throw_invulnerability()
 
-{{ Missing Description }}
+Sets [`throw_invulnerable`](#var-throw_invulnerable) to `true`.
 
 
 
 ### func end_throw_invulnerability
 - func end_throw_invulnerability()
 
-{{ Missing Description }}
+Sets [`throw_invulnerable`](#var-throw_invulnerable) to `false`.
 
 
 
 ### func start_projectile_invulnerability
 - func start_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`projectile_invulnerable`](#var-projectile_invulnerable) to `true`.
 
 
 
 ### func end_projectile_invulnerability
 - func end_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`projectile_invulnerable`](#var-projectile_invulnerable) to `false`.
 
 
 
 ### func start_roll_projectile_invulnerability
 - func start_roll_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`roll_projectile_invulnerable`](#var-roll_projectile_invulnerable) to `true`.
 
 
 
 ### func end_roll_projectile_invulnerability
 - func end_roll_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`roll_projectile_invulnerable`](#var-roll_projectile_invulnerable) to `false`.
 
 
 
 ### func start_aerial_attack_invulnerability
 - func start_aerial_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`aerial_attack_immune`](#var-aerial_attack_immune) to `true`.
 
 
 
 ### func end_aerial_attack_invulnerability
 - func end_aerial_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`aerial_attack_immune`](#var-aerial_attack_immune) to `false`.
 
 
 
 ### func start_grounded_attack_invulnerability
 - func start_grounded_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`grounded_attack_immune`](#var-grounded_attack_immune) to `true`.
 
 
 
 ### func end_grounded_attack_invulnerability
 - func end_grounded_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`grounded_attack_immune`](#var-grounded_attack_immune) to `false`.
 
 
 
 ### func start_invulnerability
 - func start_invulnerability()
 
-{{ Missing Description }}
+Sets [`invulnerable`](#var-invulnerable) to `true`.
 
 
 
 ### func end_invulnerability
 - func end_invulnerability()
 
-{{ Missing Description }}
+Sets [`invulnerable`](#var-invulnerable) to `false`.
 
 
 
@@ -966,28 +971,34 @@ Spawns an object
 ### func get_camera
 - func get_camera() -> GoodCamera
 
-{{ Missing Description }}
+Returns the camera.
 
 
 
 ### func grab_camera_focus
 - func grab_camera_focus()
 
-Centers the camera onto the object that called it. Use [release_camera_focus](#func-release_camera_focus) to reset the camera back to normal.
+Centers the camera onto the object that called it. Use [`release_camera_focus`](#func-release_camera_focus) to reset the camera back to normal.
 
 
 
 ### func release_camera_focus
 - func release_camera_focus()
 
-Resets camera focus after [grab_camera_focus](#func-grab_camera_focus) was called.
+Resets camera focus after [`grab_camera_focus`](#func-grab_camera_focus) was called.
 
 
 
 ### func screen_bump
 - func screen_bump(dir:Vector2=Vector2(), screenshake_amount:float=2.0, screenshake_time:float=0.1)
 
-{{ Missing Description }}
+Shakes the camera with `screenshake_amount` power in `dir`direction for `screenshake_time` seconds. Optionally, you can use [`Utils.frames()`](class_ref/Utils.gd?id=func-frames) to convert frames into seconds.
+
+Prediction ghosts can call `screen_bump()` which may cause the screen to shake during unwanted scenarios. To fix this, be sure to check for [`is_ghost == false`](#var-is_ghost)
+```gdscript
+if not is_ghost:
+	screen_bump(Vector2.DOWN, 10.0, 0.1)
+```
 
 
 
@@ -1038,7 +1049,7 @@ Sets the velocity to `x` and `y`, which both must either be integers or strings.
 
 Returns the velocity of the object as a dictionary of 2 integers `x` and `y`.
 
-It is advised to call [`update_data`](#func-update_data) before `get_vel()` if the object's velocity was changed on the same frame before `get_vel()` is called.
+*It is advised to call [`update_data()`](#func-update_data) before `get_vel()` if the object's velocity was changed on the same frame before `get_vel()` is called.*
 
 
 
@@ -1066,14 +1077,14 @@ Gets the object's current facing as an integer. 1 is facing right, -1 is facing 
 ### func set_x
 - func set_x(x:int)
 
-Sets the object's x position relative to the stage. For setting both x and y, see [`set_pos`](#func-set_pos).
+Sets the object's x position relative to the stage. For setting both x and y, see [`set_pos()`](#func-set_pos).
 
 
 
 ### func set_y
 - func set_y(y:int)
 
-Sets the object's y position relative to the stage. For setting both x and y, see [`set_pos`](#func-set_pos).
+Sets the object's y position relative to the stage. For setting both x and y, see [`set_pos()`](#func-set_pos).
 
 
 
@@ -1087,7 +1098,7 @@ Sets the object's y position relative to the stage. For setting both x and y, se
 ### func set_pos
 - func set_pos(x, y)
 
-Sets an object's position relative to the stage. For setting position relative to the objects current position, see [`move_directly`](#func-move_directly)
+Sets an object's position relative to the stage. For setting position relative to the objects current position, see [`move_directly()`](#func-move_directly)
 
 
 
@@ -1220,7 +1231,7 @@ Sets an object's position relative to the stage. For setting position relative t
 ### func get_object_dir
 - func get_object_dir(obj) -> CALLS:get_facing_int
 
-Returns  1 or -1 if [`obj`](#class_ref/BaseObj.md) is to the right or left of this object respectively.
+Returns  1 or -1 if [`obj`](class_ref/BaseObj) is to the right or left of this object respectively.
 
 
 
@@ -1234,14 +1245,14 @@ Returns  1 or -1 if [`obj`](#class_ref/BaseObj.md) is to the right or left of th
 ### func move_directly
 - func move_directly(x, y)
 
-Sets an object's position relative to it's current position. For setting position relative to the stage, see [set_pos](#func-set_pos)
+Sets an object's position relative to it's current position. For setting position relative to the stage, see [`set_pos()`](#func-set_pos)
 
 
 
 ### func move_directly_relative
 - func move_directly_relative(x, y)
 
-Same as [move_directly](#func-move_directly), except relative to the object's facing, positive will always be forward, negative will always be backward
+Same as [`move_directly()`](#func-move_directly), except relative to the object's facing, positive will always be forward, negative will always be backward
 
 
 
@@ -1376,7 +1387,7 @@ Returns `true` if the object is touching the floor.
 
 Returns the position of the object as a dictionary of 2 integers `x` and `y`relative to the stage.
 
-It is advised to call [`update_data`](#func-update_data) before `get_pos()` if the object was moved on the same frame before `get_pos()` is called.
+It is advised to call [`update_data()`](#func-update_data) before `get_pos()` if the object was moved on the same frame before `get_pos()` is called.
 
 
 
@@ -1427,7 +1438,7 @@ func _frame_5():
 ### func distance_to
 - func distance_to(object:BaseObj) -> fixed
 
-{{ Missing Description }}
+Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath). Identical to [`obj_distance()`](#func-obj_distance)
 
 
 
