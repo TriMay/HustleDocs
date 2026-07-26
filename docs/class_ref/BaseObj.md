@@ -719,7 +719,7 @@ Checks if the object can be thrown. Returns [`!throw_invulnerable`](#var-throw_i
 ### func get_hitbox_x_dir
 - func get_hitbox_x_dir(hitbox) -> fixed
 
-Returns a [`fixed number string`](class_ref/FixedMath) of `dir_x`multiplied by `hitbox` facing.
+Returns a [`fixed number string`](class_ref/FixedMath) of `dir_x` multiplied by `hitbox` facing.
 
 
 
@@ -816,7 +816,8 @@ Gets the [`Fighter`](class_ref/Fighter) object with the same id as this object.
 ### func obj_distance
 - func obj_distance(obj) -> fixed
 
-Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath). Identical to [`distance_to()`](#func-distance_to)
+Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath).
+*See [`distance_to()`](#func-distance_to)*
 
 
 
@@ -1219,35 +1220,35 @@ Sets an object's position relative to the stage. For setting position relative t
 ### func limit_speed
 - func limit_speed(limit)
 
-{{ Missing Description }}
+Clamps this object's max velocity length to `limit`.
 
 
 
 ### func limit_x_speed
 - func limit_x_speed(limit)
 
-{{ Missing Description }}
+Clamps this object's positive or negative x velocity to its respective `limit`.
 
 
 
 ### func limit_y_speed
 - func limit_y_speed(limit)
 
-{{ Missing Description }}
+Clamps this object's positive or negative y velocity to its respective `limit`.
 
 
 
 ### func get_object_dir
 - func get_object_dir(obj) -> int
 
-Returns  1 or -1 if [`obj`](class_ref/BaseObj) is to the right or left of this object respectively.
+Returns 1 or -1 if [`obj`](class_ref/BaseObj) is to the right or left of this object respectively.
 
 
 
 ### func get_object_dir_vec
 - func get_object_dir_vec(obj) -> Dictionary
 
-{{ Missing Description }}
+Returns the normalized vector of this object facing `obj` as a dictionary consisting of `x` and `y` [`fixed numbered strings`](class_ref/FixedMath).
 
 
 
@@ -1296,7 +1297,7 @@ Same as [`move_directly()`](#func-move_directly), except relative to the object'
 ### func reset_momentum
 - func reset_momentum()
 
-{{ Missing Description }}
+Resets this object's velocity.
 
 
 
@@ -1310,63 +1311,63 @@ Returns `true` if the object is touching the floor.
 ### func set_grounded
 - func set_grounded(on)
 
-{{ Missing Description }}
+Sets grounded state of this object.
 
 
 
 ### func add_pushback
 - func add_pushback(pushback)
 
-{{ Missing Description }}
+Applies x `pushback` to the object. Mainly [`Fighter`](class_ref/Fighter) objects use this.
 
 
 
 ### func reset_pushback
 - func reset_pushback()
 
-{{ Missing Description }}
+Resets this object's x pushback. Mainly [`Fighter`](class_ref/Fighter) objects use this.
 
 
 
 ### func update_grounded
 - func update_grounded()
 
-{{ Missing Description }}
+Updates the grounded state of this object.
 
 
 
 ### func on_got_parried
 - func on_got_parried()
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack parried.
 
 
 
 ### func get_state
 - func get_state(state_name) -> ObjectState
 
-{{ Missing Description }}
+Gets the [`ObjectState`](class_ref/ObjectState) with the same name as `state_name`. Returns `null` if no such state exists.
 
 
 
 ### func on_got_blocked
 - func on_got_blocked()
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack blocked.
 
 
 
 ### func on_got_parried_by
 - func on_got_parried_by(who)
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack parried. ``who`` is the player that parried the attack.
 
 
 
 ### func on_got_blocked_by
 - func on_got_blocked_by(who)
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack blocked. ``who`` is the player that blocked the attack.
 
 
 
@@ -1447,7 +1448,8 @@ func _frame_5():
 ### func distance_to
 - func distance_to(object:BaseObj) -> fixed
 
-Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath). Identical to [`obj_distance()`](#func-obj_distance)
+Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath).
+*See [`obj_distance()`](#func-obj_distance)*
 
 
 
@@ -1461,7 +1463,7 @@ Returns the distance from this object to `object` as a [`fixed number string`](c
 ### func on_hit_ceiling
 - func on_hit_ceiling()
 
-{{ Missing Description }}
+Called by the Game when this object hits the ceiling.
 
 
 
@@ -1475,7 +1477,7 @@ Returns the distance from this object to `object` as a [`fixed number string`](c
 ### func get_states
 - func get_states() -> Array
 
-{{ Missing Description }}
+Returns a list of every available [`ObjectState`](class_ref/ObjectState).
 
 
 
