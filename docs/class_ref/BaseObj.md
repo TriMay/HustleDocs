@@ -7,7 +7,7 @@
 
 Class containing functionality that both [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile) use.
 
-_**Note:** This class is missing functionality that is added by [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile).  Despite its name, all game objects that are not Fighters should extend [``BaseProjectile``](class_ref/BaseProjectile), not BaseObj directly._
+_**Note:** This class is missing functionality that is added by [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile). Despite its name, all game objects that are not Fighters should extend [``BaseProjectile``](class_ref/BaseProjectile), not BaseObj directly._
 
 
 
@@ -17,7 +17,9 @@ _**Note:** This class is missing functionality that is added by [``Fighter``](cl
 ### var id
 - export var id : int = 1
 
-{{ Missing Description }}
+The id of the object. Decides which player owns what.
+- id = 1: Player 1
+- id = 2: Player 2
 
 
 
@@ -38,7 +40,9 @@ _**Note:** This class is missing functionality that is added by [``Fighter``](cl
 ### var gravity
 - export var gravity : String = "0.8"
 
-{{ Missing Description }}
+The speed in which this object falls while airborne
+
+Only takes effect while in a state with [`apply_grav`](class_ref/ObjectState.md?id=var-apply_grav) on.
 
 
 
@@ -63,21 +67,21 @@ Only takes effect while in a state with [`apply_fric`](class_ref/ObjectState.md?
 ### var max_ground_speed
 - export var max_ground_speed : String = "15"
 
-{{ Missing Description }}
+The maximum speed this object's x velocity will be clamped to while grounded
 
 
 
 ### var max_air_speed
 - export var max_air_speed : String = "10"
 
-{{ Missing Description }}
+The maximum speed this object's x velocity will be clamped to while airborne
 
 
 
 ### var max_fall_speed
 - export var max_fall_speed : String = "15"
 
-{{ Missing Description }}
+The maximum speed this object's y velocity will be clamped to while falling
 
 
 
@@ -91,21 +95,21 @@ Only takes effect while in a state with [`apply_fric`](class_ref/ObjectState.md?
 ### var damages_own_team
 - export var damages_own_team : bool = false
 
-{{ Missing Description }}
+Allows this object to interact with other objects of the same id
 
 
 
 ### var has_projectile_parry_window
 - export var has_projectile_parry_window : bool = true
 
-{{ Missing Description }}
+Decides if the object can be parried within the first 3 frames of a turn. Only works if the object is a projectile. 
 
 
 
 ### var always_parriable
 - export var always_parriable : bool = false
 
-{{ Missing Description }}
+Makes this object always parriable. Only works if the object is a projectile.
 
 
 
@@ -117,51 +121,51 @@ Only takes effect while in a state with [`apply_fric`](class_ref/ObjectState.md?
 
 
 ### var collision_box
-- var collision_box : Node = $CollisionBox
+- var collision_box : CollisionBox = $CollisionBox
 
-{{ Missing Description }}
+Direct reference to this object's collisionbox
 
 
 
 ### var hurtbox
-- var hurtbox : Node = $Hurtbox
+- var hurtbox : CollisionBox = $Hurtbox
 
-{{ Missing Description }}
+Direct reference to this object's hurtbox
 
 
 
 ### var particles
 - var particles : Node = $"%Particles"
 
-{{ Missing Description }}
+Direct reference to this object's "Particles" node
 
 
 
 ### var state_machine
 - var state_machine : Node = $StateMachine
 
-{{ Missing Description }}
+Direct reference to this object's "StateMachine" node
 
 
 
 ### var sprite
 - var sprite : Node = $"%Sprite"
 
-{{ Missing Description }}
+Direct reference to this object's sprite node
 
 
 
 ### var flip
 - var flip : Node = $Flip
 
-{{ Missing Description }}
+Direct reference to this object's "Flip" node
 
 
 
 ### var debug_label
 - var debug_label : Node
 
-{{ Missing Description }}
+A label that displays a list of useful debug info while in the debug build of the game. Press `Ctrl + D` while in a match to display them.
 
 
 
@@ -182,21 +186,23 @@ Accounts for the current width of the stage. `stage_width` accounts for the widt
 ### var ceiling_height
 - var ceiling_height : int = 0
 
-{{ Missing Description }}
+Accounts for the current height if the stage. When checking for the height, be sure to also check for [`has_ceiling`](#var-has_ceiling), as it does not account for a stage with no ceiling.
 
 
 
 ### var has_ceiling
 - var has_ceiling : bool = false
 
-{{ Missing Description }}
+Accounts for if the stage currently has a ceiling.
 
 
 
 ### var obj_name
 - var obj_name : String
 
-{{ Missing Description }}
+The name of this object stored in-game when created.
+
+**Note:** Set to the same value as `name` on spawn.
 
 
 
@@ -231,49 +237,49 @@ Accounts for the current width of the stage. `stage_width` accounts for the widt
 ### var current_tick
 - var current_tick : int = 0
 
-{{ Missing Description }}
+The amount of frames since this object was created. `current_tick` on prediction ghosts will always start at 0 on creation.
 
 
 
 ### var game_tick
 - var game_tick : int = 0
 
-{{ Missing Description }}
+The amount of frames since the start of the match.
 
 
 
 ### var hitlag_ticks
 - var hitlag_ticks : int = 0
 
-{{ Missing Description }}
+The amount of hitlag in frames this object has left.
 
 
 
 ### var combo_count
 - var combo_count : int = 0
 
-{{ Missing Description }}
+The current combo count of the object. Although every object has access to it, only [`Fighter`](class_ref/Fighter) objects use it.
 
 
 
 ### var gravity_enabled
 - var gravity_enabled : bool = true
 
-{{ Missing Description }}
+A match setting that determines if gravity should be considered for that game.
 
 
 
 ### var last_hit_frame
 - var last_hit_frame : int = 0
 
-{{ Missing Description }}
+Gets set to the current value of [`current_tick`](#var-current_tick) on hit when [`_on_hit_something()`](#func-_on_hit_something) is called.
 
 
 
 ### var is_ghost
 - var is_ghost : bool = false
 
-{{ Missing Description }}
+Is `true` if this object is a prediction ghost, `false` if this object is a part of the active game.
 
 
 
@@ -315,8 +321,7 @@ Accounts for the current width of the stage. `stage_width` accounts for the widt
 ### var fixed
 - var fixed : FixedMath = FixedMath.new()
 
-{{ Missing Description }}
-
+Allows access to the [`FixedMath`](class_ref/FixedMath) library of functions.
 
 
 ### var native
@@ -343,40 +348,40 @@ Accounts for the current width of the stage. `stage_width` accounts for the widt
 ### var invulnerable
 - var invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all attacks. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var grounded_attack_immune
 - var grounded_attack_immune : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all grounded attacks. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var aerial_attack_immune
 - var aerial_attack_immune : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all aerial attacks. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var use_platforms
 - var use_platforms : bool = false
 
-{{ Missing Description }}
+*Unused.*
 
 
 
 ### var last_object_hit
 - var last_object_hit : String = ""
 
-{{ Missing Description }}
+Gets set to the object's name that was hit when [`_on_hit_something()`](#func-_on_hit_something) is called.
 
 
 
 ### var default_hurtbox
-- var default_hurtbox : Dictionary = {
+- var default_hurtbox : Dictionary = { "x": 0, "y": 0, "width": 0, "height": 0 }
 
 {{ Missing Description }}
 
@@ -385,28 +390,30 @@ Accounts for the current width of the stage. `stage_width` accounts for the widt
 ### var projectile_invulnerable
 - var projectile_invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all projectiles, ignored if [`immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-immunity_susceptible) is `true`. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var throw_invulnerable
 - var throw_invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all throwboxes. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var roll_projectile_invulnerable
 - var roll_projectile_invulnerable : bool = false
 
-{{ Missing Description }}
+Makes this object invulnerable to all projectiles while \*rolling, ignored if [`roll_immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-roll_immunity_susceptible) is `true`. Automatically gets set to `false` at the end of a state.
+
+**NOTE:** The object does not actually need to be rolling, [`projectile_invulnerable`](#var-projectile_invulnerable) just needs to be `true`.
 
 
 
 ### var state_variables
 - var state_variables : Array = ["id", "roll_projectile_invulnerable", "grounded_attack_immune", "game_tick", "match_seed", "aerial_attack_immune", "last_object_hit", "can_update_sprite", "last_hit_frame", "damages_own_team", "ceiling_height", "has_ceiling", "has_projectile_parry_window", "always_parriable", "use_platforms", "gravity", "ground_friction", "air_friction", "max_ground_speed", "max_air_speed", "max_fall_speed", "projectile_invulnerable", "gravity_enabled", "default_hurtbox", "throw_invulnerable", "creator_name", "name", "obj_name", "stage_width", "hitlag_ticks", "combo_count", "invulnerable", "current_tick", "disabled", "state_interruptable", "state_hit_cancellable"]
 
-{{ Missing Description }}
+A list of variables that will automatically get copied to predictions.
 
 
 
@@ -446,14 +453,14 @@ Accounts for the current width of the stage. `stage_width` accounts for the widt
 
 
 ### var objs_map
-- var objs_map : Dictionary = {
+- var objs_map : Dictionary = {}
 
-A list of all objects spawned during a game. Starts off only containing the fighter objects as 'P1' and 'P2', then every other object as '3', '4', etc.
+A list of all objects spawned during a game. Starts off only containing the [`Fighter`](class_ref/Fighter) objects as 'P1' and 'P2', then every other object as '3', '4', etc.
 
 
 
 ### var sounds
-- var sounds : Dictionary = {
+- var sounds : Dictionary = {}
 
 {{ Missing Description }}
 
@@ -515,14 +522,14 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func get_p1
 - func get_p1() -> Fighter
 
-{{ Missing Description }}
+Returns the [`Fighter`](class_ref/Fighter) object with an id of 1
 
 
 
 ### func get_p2
 - func get_p2() -> Fighter
 
-{{ Missing Description }}
+Returns the [`Fighter`](class_ref/Fighter) object with an id of 2
 
 
 
@@ -543,14 +550,16 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func play_sound
 - func play_sound(sound_name)
 
-{{ Missing Description }}
+Plays the sound from [`sounds`](#var-sounds) with a matching `sound_name`. Does nothing if that sound does not exist.
+
+**Note:** Add AudioStreamPlayer or AudioStreamPlayer2D child nodes to the object's "Sounds" node to populate the list with each node's name.
 
 
 
 ### func stop_sound
 - func stop_sound(sound_name)
 
-{{ Missing Description }}
+Stops the sound from [`sounds`](#var-sounds) with a matching `sound_name` from playing. 
 
 
 
@@ -592,14 +601,14 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func current_state
 - func current_state() -> ObjectState
 
-{{ Missing Description }}
+Gets this object's current state.
 
 
 
 ### func is_otg
 - func is_otg() -> bool
 
-{{ Missing Description }}
+Checks if this object's current state is "Knockdown" or "HardKnockdown".
 
 
 
@@ -641,14 +650,19 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func change_state
 - func change_state(state_name, state_data=null, enter:bool=true, exit:bool=true)
 
-{{ Missing Description }}
+Changes the objects state to `state_name`. `state_name` must match the name of an existing state node otherwise it will throw an error.
+*Specifically : "you tried to enter a state that doesn't exist, CHUMP"*
+
+- `state_data`: Passes any extra data onto the new state. Can be accessed by using [`data`](class_ref/StateInterface.md?id=var-data) in the state.
+- `enter`: Should it call [`_enter()`](class_ref/StateInterface.md?id=func-_enter) on the new state?
+- `exit`: Should it call [`_exit()`](class_ref/StateInterface.md?id=func-_exit) on the old state?
 
 
 
 ### func obj_from_name
 - func obj_from_name(name) -> BaseObj
 
-{{ Missing Description }}
+Returns the object with a matching `name`. If no such object exists or that object is [`disabled`](#var-disabled), it will return `null` instead.
 
 
 
@@ -669,7 +683,7 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func can_be_thrown
 - func can_be_thrown() -> bool
 
-{{ Missing Description }}
+Checks if the object can be thrown. Returns [`not throw_invulnerable`](#var-throw_invulnerable).
 
 
 
@@ -704,7 +718,7 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func get_hitbox_x_dir
 - func get_hitbox_x_dir(hitbox) -> fixed
 
-{{ Missing Description }}
+Returns a [`fixed number string`](class_ref/FixedMath) of `dir_x` multiplied by `hitbox` facing.
 
 
 
@@ -732,7 +746,7 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func turn_around
 - func turn_around()
 
-{{ Missing Description }}
+Flips the object's facing. Shorthand for `set_facing(get_facing_int() * -1)`
 
 
 
@@ -765,23 +779,22 @@ A list of all objects spawned during a game. Starts off only containing the figh
 
 
 ### func get_facing
-- func get_facing() -> UNKNOWN_TYPE
+- func get_facing() -> String
 
-{{ Missing Description }}
+Gets the current facing of the object and returns it as a string `"Left"` or `"Right"` respectively.
 
 
 
 ### func get_opponent
 - func get_opponent() -> Fighter
 
-{{ Missing Description }}
-
+Gets the [`Fighter`](class_ref/Fighter) object with the opposing id of this object.
 
 
 ### func get_fighter
 - func get_fighter() -> Fighter
 
-{{ Missing Description }}
+Gets the [`Fighter`](class_ref/Fighter) object with the same id as this object.
 
 
 
@@ -802,7 +815,8 @@ A list of all objects spawned during a game. Starts off only containing the figh
 ### func obj_distance
 - func obj_distance(obj) -> fixed
 
-{{ Missing Description }}
+Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath).
+*See [`distance_to()`](#func-distance_to)*
 
 
 
@@ -861,84 +875,84 @@ Spawns an object
 ### func start_throw_invulnerability
 - func start_throw_invulnerability()
 
-{{ Missing Description }}
+Sets [`throw_invulnerable`](#var-throw_invulnerable) to `true`.
 
 
 
 ### func end_throw_invulnerability
 - func end_throw_invulnerability()
 
-{{ Missing Description }}
+Sets [`throw_invulnerable`](#var-throw_invulnerable) to `false`.
 
 
 
 ### func start_projectile_invulnerability
 - func start_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`projectile_invulnerable`](#var-projectile_invulnerable) to `true`.
 
 
 
 ### func end_projectile_invulnerability
 - func end_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`projectile_invulnerable`](#var-projectile_invulnerable) to `false`.
 
 
 
 ### func start_roll_projectile_invulnerability
 - func start_roll_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`roll_projectile_invulnerable`](#var-roll_projectile_invulnerable) to `true`.
 
 
 
 ### func end_roll_projectile_invulnerability
 - func end_roll_projectile_invulnerability()
 
-{{ Missing Description }}
+Sets [`roll_projectile_invulnerable`](#var-roll_projectile_invulnerable) to `false`.
 
 
 
 ### func start_aerial_attack_invulnerability
 - func start_aerial_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`aerial_attack_immune`](#var-aerial_attack_immune) to `true`.
 
 
 
 ### func end_aerial_attack_invulnerability
 - func end_aerial_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`aerial_attack_immune`](#var-aerial_attack_immune) to `false`.
 
 
 
 ### func start_grounded_attack_invulnerability
 - func start_grounded_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`grounded_attack_immune`](#var-grounded_attack_immune) to `true`.
 
 
 
 ### func end_grounded_attack_invulnerability
 - func end_grounded_attack_invulnerability()
 
-{{ Missing Description }}
+Sets [`grounded_attack_immune`](#var-grounded_attack_immune) to `false`.
 
 
 
 ### func start_invulnerability
 - func start_invulnerability()
 
-{{ Missing Description }}
+Sets [`invulnerable`](#var-invulnerable) to `true`.
 
 
 
 ### func end_invulnerability
 - func end_invulnerability()
 
-{{ Missing Description }}
+Sets [`invulnerable`](#var-invulnerable) to `false`.
 
 
 
@@ -966,28 +980,28 @@ Spawns an object
 ### func get_camera
 - func get_camera() -> GoodCamera
 
-{{ Missing Description }}
+Returns the screen camera node, or `null` if `is_ghost == true`
 
 
 
 ### func grab_camera_focus
 - func grab_camera_focus()
 
-{{ Missing Description }}
+Centers the camera onto the object that called it. Use [`release_camera_focus`](#func-release_camera_focus) to reset the camera back to normal.
 
 
 
 ### func release_camera_focus
 - func release_camera_focus()
 
-{{ Missing Description }}
+Resets camera focus after [`grab_camera_focus`](#func-grab_camera_focus) was called.
 
 
 
 ### func screen_bump
 - func screen_bump(dir:Vector2=Vector2(), screenshake_amount:float=2.0, screenshake_time:float=0.1)
 
-{{ Missing Description }}
+Shakes the camera with `screenshake_amount` power in `dir`direction for `screenshake_time` seconds. Optionally, you can use [`Utils.frames()`](class_ref/Utils.gd?id=func-frames) to convert frames into seconds.
 
 
 
@@ -1001,7 +1015,7 @@ Spawns an object
 ### func set_facing
 - func set_facing(facing:int)
 
-{{ Missing Description }}
+Sets the object's facing direction to right if `facing` is `1`, or left if `-1`. Default's to `1` if any other number is used.
 
 
 
@@ -1029,21 +1043,23 @@ Spawns an object
 ### func set_vel
 - func set_vel(x, y)
 
-{{ Missing Description }}
+Sets the velocity to `x` and `y`, which both must either be integers or strings.
 
 
 
 ### func get_vel
 - func get_vel() -> Dictionary
 
-{{ Missing Description }}
+Returns the velocity of the object as a dictionary of 2 integers `x` and `y`.
+
+*NOTE: `get_vel()` returns what the value was the last time [`update_data()`](#func-update_data) was called, which is normally at the start of each frame. It is advised to call [`update_data()`](#func-update_data) before `get_vel()` if the object's velocity was changed on the same frame before `get_vel()` is called.*
 
 
 
 ### func get_facing_int
 - func get_facing_int() -> int
 
-{{ Missing Description }}
+Gets the object's current facing as an integer. 1 is facing right, -1 is facing left.
 
 
 
@@ -1064,14 +1080,14 @@ Spawns an object
 ### func set_x
 - func set_x(x:int)
 
-{{ Missing Description }}
+Sets the object's x position relative to the stage. For setting both x and y, see [`set_pos()`](#func-set_pos).
 
 
 
 ### func set_y
 - func set_y(y:int)
 
-{{ Missing Description }}
+Sets the object's y position relative to the stage. For setting both x and y, see [`set_pos()`](#func-set_pos).
 
 
 
@@ -1085,7 +1101,7 @@ Spawns an object
 ### func set_pos
 - func set_pos(x, y)
 
-Sets an object's position relative to the stage. For setting position relative to the objects current position, see [`move_directly`](#func-move_directly)
+Sets an object's position relative to the stage. For setting position relative to the objects current position, see [`move_directly()`](#func-move_directly)
 
 
 
@@ -1197,49 +1213,49 @@ Sets an object's position relative to the stage. For setting position relative t
 ### func limit_speed
 - func limit_speed(limit)
 
-{{ Missing Description }}
+Clamps this object's max velocity length to `limit`.
 
 
 
 ### func limit_x_speed
 - func limit_x_speed(limit)
 
-{{ Missing Description }}
+Clamps this object's positive or negative x velocity to its respective `limit`.
 
 
 
 ### func limit_y_speed
 - func limit_y_speed(limit)
 
-{{ Missing Description }}
+Clamps this object's positive or negative y velocity to its respective `limit`.
 
 
 
 ### func get_object_dir
 - func get_object_dir(obj) -> int
 
-{{ Missing Description }}
+Returns 1 or -1 if [`obj`](class_ref/BaseObj) is to the right or left of this object respectively.
 
 
 
 ### func get_object_dir_vec
 - func get_object_dir_vec(obj) -> Dictionary
 
-{{ Missing Description }}
+Returns the normalized vector of this object facing `obj` as a dictionary consisting of `x` and `y` [`fixed numbered strings`](class_ref/FixedMath).
 
 
 
 ### func move_directly
 - func move_directly(x, y)
 
-Sets an object's position relative to it's current position. For setting position relative to the stage, see [set_pos](#func-set_pos)
+Sets an object's position relative to it's current position. For setting position relative to the stage, see [`set_pos()`](#func-set_pos)
 
 
 
 ### func move_directly_relative
 - func move_directly_relative(x, y)
 
-Same as [move_directly](#func-move_directly), except relative to the object's facing, positive will always be forward, negative will always be backward
+Same as [`move_directly()`](#func-move_directly), except relative to the object's facing, positive will always be forward, negative will always be backward
 
 
 
@@ -1274,77 +1290,77 @@ Same as [move_directly](#func-move_directly), except relative to the object's fa
 ### func reset_momentum
 - func reset_momentum()
 
-{{ Missing Description }}
+Resets this object's velocity.
 
 
 
 ### func is_grounded
 - func is_grounded() -> bool
 
-{{ Missing Description }}
+Returns `true` if the object is touching the floor.
 
 
 
 ### func set_grounded
 - func set_grounded(on)
 
-{{ Missing Description }}
+Sets grounded state of this object.
 
 
 
 ### func add_pushback
 - func add_pushback(pushback)
 
-{{ Missing Description }}
+Applies x `pushback` to the object. Mainly [`Fighter`](class_ref/Fighter) objects use this.
 
 
 
 ### func reset_pushback
 - func reset_pushback()
 
-{{ Missing Description }}
+Resets this object's x pushback. Mainly [`Fighter`](class_ref/Fighter) objects use this.
 
 
 
 ### func update_grounded
 - func update_grounded()
 
-{{ Missing Description }}
+Updates the grounded state of this object.
 
 
 
 ### func on_got_parried
 - func on_got_parried()
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack parried.
 
 
 
 ### func get_state
 - func get_state(state_name) -> ObjectState
 
-{{ Missing Description }}
+Gets the [`ObjectState`](class_ref/ObjectState) with the same name as `state_name`. Returns `null` if no such state exists.
 
 
 
 ### func on_got_blocked
 - func on_got_blocked()
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack blocked.
 
 
 
 ### func on_got_parried_by
 - func on_got_parried_by(who)
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack parried. ``who`` is the player that parried the attack.
 
 
 
 ### func on_got_blocked_by
 - func on_got_blocked_by(who)
 
-{{ Missing Description }}
+Called by the [`Fighter`](class_ref/Fighter) script when this object gets an attack blocked. ``who`` is the player that blocked the attack.
 
 
 
@@ -1372,7 +1388,9 @@ Same as [move_directly](#func-move_directly), except relative to the object's fa
 ### func get_pos
 - func get_pos() -> Dictionary
 
-{{ Missing Description }}
+Returns the position of the object as a dictionary of 2 integers `x` and `y`relative to the stage.
+
+*NOTE: `get_pos()` returns what the value was the last time [`update_data()`](#func-update_data) was called, which is normally at the start of each frame. It is advised to call [`update_data()`](#func-update_data) before `get_pos()` if the object's velocity was changed on the same frame before `get_pos()` is called.*
 
 
 
@@ -1381,7 +1399,7 @@ Same as [move_directly](#func-move_directly), except relative to the object's fa
 
 Takes 2 integers `x` and `y` and 2 [`fixed number strings`](class_ref/FixedMath.md?id=FixedMath), returns a Dictionary of each divided by 4th input and multiplied by 3rd input in that order.
 
-This is primarily useful with XYPlot data which give you two integers between -100 and +100, thus the default for `div` is "100" so that you can scale down XYPlot data this function to any max value you want using only the `mul` input.  For example:
+This is primarily useful with XYPlot data which give you two integers between -100 and +100, thus the default for `div` is "100" so that you can scale down XYPlot data this function to any max value you want using only the `mul` input. For example:
 ```gdscript
 extends CharacterState
 
@@ -1423,7 +1441,8 @@ func _frame_5():
 ### func distance_to
 - func distance_to(object:BaseObj) -> fixed
 
-{{ Missing Description }}
+Returns the distance from this object to `object` as a [`fixed number string`](class_ref/FixedMath).
+*See [`obj_distance()`](#func-obj_distance)*
 
 
 
@@ -1437,7 +1456,7 @@ func _frame_5():
 ### func on_hit_ceiling
 - func on_hit_ceiling()
 
-{{ Missing Description }}
+Called by the Game when this object hits the ceiling.
 
 
 
@@ -1451,7 +1470,7 @@ func _frame_5():
 ### func get_states
 - func get_states() -> Array
 
-{{ Missing Description }}
+Returns a list of every available [`ObjectState`](class_ref/ObjectState).
 
 
 
@@ -1675,7 +1694,7 @@ func _frame_5():
 ### func previous_state
 - func previous_state() -> ObjectState
 
-{{ Missing Description }}
+Returns the object's previous state. Will return `null` if there isn't one.
 
 
 
