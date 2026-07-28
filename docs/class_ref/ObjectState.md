@@ -849,7 +849,7 @@ NOTE: Should generally always be used in BaseProjectile's, unless you otherwise 
 ### func process_feint
 - func process_feint() -> String
 
-*Unused. Returns [`fallback_state`](#var-fallback_state).
+*Unused. Returns [`fallback_state`](#var-fallback_state).*
 
 
 
