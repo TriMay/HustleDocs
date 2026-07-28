@@ -7,7 +7,7 @@
 
 Class containing functionality that both [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile) use.
 
-_**Note:** This class is missing functionality that is added by [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile).  Despite its name, all game objects that are not Fighters should extend [``BaseProjectile``](class_ref/BaseProjectile), not BaseObj directly._
+_**Note:** This class is missing functionality that is added by [``Fighter``](class_ref/Fighter) and [``BaseProjectile``](class_ref/BaseProjectile). Despite its name, all game objects that are not Fighters should extend [``BaseProjectile``](class_ref/BaseProjectile), not BaseObj directly._
 
 
 
@@ -18,7 +18,6 @@ _**Note:** This class is missing functionality that is added by [``Fighter``](cl
 - export var id : int = 1
 
 The id of the object. Decides which player owns what.
-
 - id = 1: Player 1
 - id = 2: Player 2
 
@@ -82,14 +81,14 @@ The maximum speed this object's x velocity will be clamped to while airborne
 ### var max_fall_speed
 - export var max_fall_speed : String = "15"
 
-{{ Missing Description }}
+The maximum speed this object's y velocity will be clamped to while falling
 
 
 
 ### var extra_state_variables
 - export var extra_state_variables : String = ""
 
-The maximum speed this object's y velocity will be clamped to while falling
+{{ Missing Description }}
 
 
 
@@ -122,14 +121,14 @@ Makes this object always parriable. Only works if the object is a projectile.
 
 
 ### var collision_box
-- var collision_box : Node = $CollisionBox
+- var collision_box : CollisionBox = $CollisionBox
 
 Direct reference to this object's collisionbox
 
 
 
 ### var hurtbox
-- var hurtbox : Node = $Hurtbox
+- var hurtbox : CollisionBox = $Hurtbox
 
 Direct reference to this object's hurtbox
 
@@ -203,7 +202,7 @@ Accounts for if the stage currently has a ceiling.
 
 The name of this object stored in-game when created.
 
-**Note:** Using `name` returns the same thing.
+**Note:** Set to the same value as `name` on spawn.
 
 
 
@@ -280,7 +279,7 @@ Gets set to the current value of [`current_tick`](#var-current_tick) on hit when
 ### var is_ghost
 - var is_ghost : bool = false
 
-Is `true` if this object was created in the predictions as an afterimage.
+Is `true` if this object is a prediction ghost, `false` if this object is a part of the active game.
 
 
 
@@ -382,7 +381,7 @@ Gets set to the object's name that was hit when [`_on_hit_something()`](#func-_o
 
 
 ### var default_hurtbox
-- var default_hurtbox : Dictionary = {
+- var default_hurtbox : Dictionary = { "x": 0, "y": 0, "width": 0, "height": 0 }
 
 {{ Missing Description }}
 
@@ -391,21 +390,21 @@ Gets set to the object's name that was hit when [`_on_hit_something()`](#func-_o
 ### var projectile_invulnerable
 - var projectile_invulnerable : bool = false
 
-Makes this object invulnerable to all projectiles, ignored if [`immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-immunity_susceptible) is `true`.  Automatically gets set to `false` at the end of a state.
+Makes this object invulnerable to all projectiles, ignored if [`immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-immunity_susceptible) is `true`. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var throw_invulnerable
 - var throw_invulnerable : bool = false
 
-Makes this object invulnerable to all throwboxes.  Automatically gets set to `false` at the end of a state.
+Makes this object invulnerable to all throwboxes. Automatically gets set to `false` at the end of a state.
 
 
 
 ### var roll_projectile_invulnerable
 - var roll_projectile_invulnerable : bool = false
 
-Makes this object invulnerable to all projectiles while \*rolling, ignored if [`roll_immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-roll_immunity_susceptible) is `true`.  Automatically gets set to `false` at the end of a state.
+Makes this object invulnerable to all projectiles while \*rolling, ignored if [`roll_immunity_susceptible`](class_ref/BaseProjectile.gd?id=var-roll_immunity_susceptible) is `true`. Automatically gets set to `false` at the end of a state.
 
 **NOTE:** The object does not actually need to be rolling, [`projectile_invulnerable`](#var-projectile_invulnerable) just needs to be `true`.
 
@@ -454,14 +453,14 @@ A list of variables that will automatically get copied to predictions.
 
 
 ### var objs_map
-- var objs_map : Dictionary = {
+- var objs_map : Dictionary = {}
 
 A list of all objects spawned during a game. Starts off only containing the [`Fighter`](class_ref/Fighter) objects as 'P1' and 'P2', then every other object as '3', '4', etc.
 
 
 
 ### var sounds
-- var sounds : Dictionary = {
+- var sounds : Dictionary = {}
 
 {{ Missing Description }}
 
@@ -684,7 +683,7 @@ Returns the object with a matching `name`. If no such object exists or that obje
 ### func can_be_thrown
 - func can_be_thrown() -> bool
 
-Checks if the object can be thrown. Returns [`!throw_invulnerable`](#var-throw_invulnerable).
+Checks if the object can be thrown. Returns [`not throw_invulnerable`](#var-throw_invulnerable).
 
 
 
@@ -981,7 +980,7 @@ Sets [`invulnerable`](#var-invulnerable) to `false`.
 ### func get_camera
 - func get_camera() -> GoodCamera
 
-Returns the camera.
+Returns the screen camera node, or `null` if `is_ghost == true`
 
 
 
@@ -1004,12 +1003,6 @@ Resets camera focus after [`grab_camera_focus`](#func-grab_camera_focus) was cal
 
 Shakes the camera with `screenshake_amount` power in `dir`direction for `screenshake_time` seconds. Optionally, you can use [`Utils.frames()`](class_ref/Utils.gd?id=func-frames) to convert frames into seconds.
 
-Prediction ghosts can call `screen_bump()` which may cause the screen to shake during unwanted scenarios. To fix this, be sure to check for [`is_ghost == false`](#var-is_ghost)
-```gdscript
-if not is_ghost:
-	screen_bump(Vector2.DOWN, 10.0, 0.1)
-```
-
 
 
 ### func update_collision_boxes
@@ -1022,7 +1015,7 @@ if not is_ghost:
 ### func set_facing
 - func set_facing(facing:int)
 
-Sets the object's facing direction to `facing`. If `facing` is not 1 or -1 then it will by default set the facing to `1`.
+Sets the object's facing direction to right if `facing` is `1`, or left if `-1`. Default's to `1` if any other number is used.
 
 
 
@@ -1059,7 +1052,7 @@ Sets the velocity to `x` and `y`, which both must either be integers or strings.
 
 Returns the velocity of the object as a dictionary of 2 integers `x` and `y`.
 
-*It is advised to call [`update_data()`](#func-update_data) before `get_vel()` if the object's velocity was changed on the same frame before `get_vel()` is called.*
+*NOTE: `get_vel()` returns what the value was the last time [`update_data()`](#func-update_data) was called, which is normally at the start of each frame. It is advised to call [`update_data()`](#func-update_data) before `get_vel()` if the object's velocity was changed on the same frame before `get_vel()` is called.*
 
 
 
@@ -1397,7 +1390,7 @@ Called by the [`Fighter`](class_ref/Fighter) script when this object gets an att
 
 Returns the position of the object as a dictionary of 2 integers `x` and `y`relative to the stage.
 
-It is advised to call [`update_data()`](#func-update_data) before `get_pos()` if the object was moved on the same frame before `get_pos()` is called.
+*NOTE: `get_pos()` returns what the value was the last time [`update_data()`](#func-update_data) was called, which is normally at the start of each frame. It is advised to call [`update_data()`](#func-update_data) before `get_pos()` if the object's velocity was changed on the same frame before `get_pos()` is called.*
 
 
 
@@ -1406,7 +1399,7 @@ It is advised to call [`update_data()`](#func-update_data) before `get_pos()` if
 
 Takes 2 integers `x` and `y` and 2 [`fixed number strings`](class_ref/FixedMath.md?id=FixedMath), returns a Dictionary of each divided by 4th input and multiplied by 3rd input in that order.
 
-This is primarily useful with XYPlot data which give you two integers between -100 and +100, thus the default for `div` is "100" so that you can scale down XYPlot data this function to any max value you want using only the `mul` input.  For example:
+This is primarily useful with XYPlot data which give you two integers between -100 and +100, thus the default for `div` is "100" so that you can scale down XYPlot data this function to any max value you want using only the `mul` input. For example:
 ```gdscript
 extends CharacterState
 
