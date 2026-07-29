@@ -13,93 +13,93 @@
 ## Property Descriptions
 
 ### var consider_facing
-- var consider_facing : bool = true
+- export var consider_facing : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var force_neutral_when_invisible
-- var force_neutral_when_invisible : bool = true
+- export var force_neutral_when_invisible : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var facing
 - var facing : int = 1
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var pressed_button
 - var pressed_button : Node = null
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var NW
-- var NW : bool = true
+- export var NW : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var N
-- var N : bool = true
+- export var N : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var NE
-- var NE : bool = true
+- export var NE : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var W
-- var W : bool = true
+- export var W : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var Neutral
-- var Neutral : bool = true
+- export var Neutral : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var E
-- var E : bool = true
+- export var E : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var SW
-- var SW : bool = true
+- export var SW : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var S
-- var S : bool = true
+- export var S : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### var SE
-- var SE : bool = true
+- export var SE : bool = true
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
@@ -110,203 +110,203 @@
 ### func set_facing
 - func set_facing(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_NW
 - func set_NW(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_N
 - func set_N(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_NE
 - func set_NE(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_W
 - func set_W(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_Neutral
 - func set_Neutral(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_E
 - func set_E(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_SW
 - func set_SW(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_S
 - func set_S(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_SE
 - func set_SE(val)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_dir
 - func set_dir(dir, force_absolute:bool=false)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_sensible_default
 - func set_sensible_default(attempted_dir, emit_signal:bool=true)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func set_dir_from_data
 - func set_dir_from_data(data)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_dir
 - func get_dir() -> String
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_dir_name
 - func get_dir_name() -> String
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_button
 - func get_button(button_name) -> Node
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_buttons
 - func get_buttons() -> Array
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_value
 - func get_value(dir) -> get_vec_int
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_data
 - func get_data() -> String
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func get_vec_int
 - func get_vec_int(x:int, y:int) -> Dictionary
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func try_hide_section
 - func try_hide_section(section)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func reverse_dir
 - func reverse_dir(dir) -> String
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func dir_to_facing
 - func dir_to_facing(dir) -> reverse_dir
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func _on_button_pressed
 - func _on_button_pressed(button)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func _on_button_pressed_no_signal
 - func _on_button_pressed_no_signal(button)
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func _ready
 - func _ready()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func init
 - func init()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func _prepare
 - func _prepare()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### func try_hide_sections
 - func try_hide_sections()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
@@ -317,14 +317,14 @@
 ### const DIRS
 - const DIRS : Array = ["Neutral", "E", "NE", "SE", "N", "S", "W", "NW", "SW"]
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
 ### const DIRS_LEFT
 - const DIRS_LEFT : Array = ["Neutral", "W", "NW", "SW", "N", "S", "E", "NE", "SE"]
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 
@@ -335,7 +335,7 @@
 ### signal data_changed
 - signal data_changed()
 
-[](https://hustledocs.trimaydev.com/docs/missing-description.md ':include')
+{{ Missing Description }}
 
 
 

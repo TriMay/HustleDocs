@@ -1,65 +1,109 @@
-[](../wip.md ':include')
-
-<div id="page_main"></div>
-
-
-<script>
-
-let data = {
-    version: "1.8.18",
-    name: "HurtboxState",
-    inherits: "CollisionBox",
-    script_path: "res://HurtboxState.gd",
-    desc: "",
-    signals: [
-    ],
-    constants: [
-    ],
-    properties: [
-        { export:true, name:'start_tick',
-          type:'int', value:'1',
-                desc:"" },
-        { export:true, name:'active_ticks',
-          type:'int', value:'1',
-                desc:"" },
-        { export:true, name:'endless',
-          type:'bool', value:'false',
-                desc:"" },
-        { name:'started',
-          type:'bool', value:'false',
-                desc:"" },
-        { name:'ended',
-          type:'bool', value:'false',
-                desc:"" },
-        { name:'current_tick',
-          type:'int', value:'0',
-                desc:"" },
-        { name:'prev_state',
-          type:'UNKNOWN_TYPE',
-                desc:"" },
-    ],
-    methods: [
-        { name:'_ready',
-          params:[],
-                desc:"" },
-        { name:'start',
-          params:['host'],
-                desc:"" },
-        { name:'tick',
-          params:['host'],
-                desc:"" },
-        { name:'copy_to',
-          params:['hurtbox_state'],
-                desc:"" },
-        { name:'end',
-          params:['host'], type:'UNKNOWN_TYPE',
-                desc:"" },
-        { name:'can_draw_box',
-          params:[], type:'UNKNOWN_TYPE',
-                desc:"" },
-    ],
-};
+# HurtboxState
+- class_name HurtboxState
+- extends CollisionBox
+- script "res://HurtboxState.gd"
+- version 1.10.0
 
 
-    Vue.createApp(ClassDocsComponent, data).mount("#page_main");
-</script>
+
+
+
+---
+## Property Descriptions
+
+### var start_tick
+- var start_tick : int = 1
+
+{{ Missing Description }}
+
+
+
+### var active_ticks
+- var active_ticks : int = 1
+
+{{ Missing Description }}
+
+
+
+### var endless
+- var endless : bool = false
+
+{{ Missing Description }}
+
+
+
+### var started
+- var started : bool = false
+
+{{ Missing Description }}
+
+
+
+### var ended
+- var ended : bool = false
+
+{{ Missing Description }}
+
+
+
+### var current_tick
+- var current_tick : int = 0
+
+{{ Missing Description }}
+
+
+
+### var prev_state
+- var prev_state : Dictionary
+
+{{ Missing Description }}
+
+
+
+
+---
+## Method Descriptions
+
+### func _ready
+- func _ready()
+
+{{ Missing Description }}
+
+
+
+### func start
+- func start(host)
+
+{{ Missing Description }}
+
+
+
+### func tick
+- func tick(host)
+
+{{ Missing Description }}
+
+
+
+### func copy_to
+- func copy_to(hurtbox_state)
+
+{{ Missing Description }}
+
+
+
+### func end
+- func end(host)
+
+{{ Missing Description }}
+
+
+
+### func can_draw_box
+- func can_draw_box() -> bool
+
+{{ Missing Description }}
+
+
+
+
