@@ -6,10 +6,11 @@
 - Ivy Sly
 
 #### Contributing Writers
-- Phoenix
+- Furious
 - Memachu
-- xColdxFusionx
+- Phoenix
 - RamWould
+- xColdxFusionx
 
 #### Built With
 - [Docsify](https://docsify.js.org/)

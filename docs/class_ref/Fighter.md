@@ -15,7 +15,9 @@
 ### var MAX_HEALTH
 - var MAX_HEALTH : int = 1500
 
-The Fighter's maximum health. The UI adds an extra `0` to HP and Damage for visual flare.
+The Fighter's maximum health.
+
+***NOTE:** The UI appends an extra `0` to HP and Damage for visual flare, as such, `1500` hp will be displayed as `15000` in game.*
 
 
 
@@ -34,14 +36,14 @@ The combo-scaling multiplier applied after parrying a burst.
 
 
 ### var HOLD_RESTARTS
-- var HOLD_RESTARTS : Array = [
+- var HOLD_RESTARTS : Array = [ "Wait", "Fall", "DashForward", "ParryHigh", "BlockHigh", "ParryLow", "ParryAir" ]
 
 {{ Missing Description }}
 
 
 
 ### var HOLD_FORCE_STATES
-- var HOLD_FORCE_STATES : Dictionary = {
+- var HOLD_FORCE_STATES : Dictionary = { "ParrySuper": "ParryHigh", "DashBackward": "Wait" }
 
 {{ Missing Description }}
 
@@ -113,21 +115,21 @@ The starting value of the Fighter's air option bar.
 ### var air_option_bar_name
 - export var air_option_bar_name : String = "Air Options"
 
-{{ Missing Description }}
+The text UI displaying air options.
 
 
 
-### var air_option_bar_name
+### var character_portrait1
 - export var character_portrait1 : Texture = null
 
 {{ Missing Description }}
 
 
 
-### var air_option_bar_name
+### var character_portrait2
 - export var character_portrait2 : Texture = null
 
-The text UI displaying air options.
+{{ Missing Description }}
 
 
 
@@ -335,7 +337,7 @@ The maximum multiplier the DI wheel of the Fighter can reach.
 
 
 ### var opponent
-- var opponent : UNKNOWN_TYPE
+- var opponent : Fighter
 
 Reference to the enemy Fighter.
 
@@ -442,7 +444,7 @@ Reference to the enemy Fighter.
 ### var game_over
 - var game_over : bool = false
 
-Tracks when the game has concluded. Becomes `true` once either player's [hp](#var-hp) reaches `0`.
+Tracks when the game has concluded. The game sets this to `true` at the end of a tick if the match timer is 0 or either player's [hp](#var-hp) is `0`.
 
 
 
@@ -505,7 +507,7 @@ Whether or not the Fighter is currently next to either wall.
 ### var touch_of_death
 - var touch_of_death : bool = true
 
-Whether or not the Fighter defeated the [opponent](#var-opponent) in one combo. Becomes false once combo resets, and the [opponent](#var-opponent) is still alive.
+Whether or not this Fighter is still eligable for the Touch of Death achievement, which requires defeating the [opponent](#var-opponent) in one combo. Becomes false once combo resets, and the [opponent](#var-opponent) is still alive.
 
 
 
@@ -538,7 +540,7 @@ The current amount of air options the Fighter has access to. Becomes [num_air_mo
 
 
 ### var action_cancels
-- var action_cancels : Dictionary = {
+- var action_cancels : Dictionary = {}
 
 {{ Missing Description }}
 
@@ -680,7 +682,9 @@ A match setting where both Fighter's [MAX_HEALTH](#var-MAX_HEALTH) to `1`.
 ### var hp
 - var hp : int = 0
 
-The Fighter's current health. The UI adds an extra `0` to HP and Damage for visual flare. Becomes [MAX_HEALTH](#var-MAX_HEALTH) at the start of the game.
+The Fighter's current health. Becomes [MAX_HEALTH](#var-MAX_HEALTH) at the start of the game.
+
+***NOTE:** The UI appends an extra `0` to HP and Damage for visual flare, as such, `1500` hp will be displayed as `15000` in game.*
 
 
 
@@ -694,7 +698,7 @@ The Fighter's current health. The UI adds an extra `0` to HP and Damage for visu
 ### var supers_available
 - var supers_available : int = 0
 
-The Fighter's current super level. Can't go higher than [MAX_SUPERS](#const-MAX_SUPERS).
+The Fighter's current super level. Cannot naturally go higher than [MAX_SUPERS](#const-MAX_SUPERS), although setting this variable higher will not automatically reduce it to [MAX_SUPERS](#const-MAX_SUPERS), but the UI is not capable of displaying super levels above 9 without modification.
 
 
 
@@ -1056,28 +1060,28 @@ How many frames it has been since the last turn pick. Resets back to `0` when ei
 
 
 ### var current_nudge
-- var current_nudge : Dictionary = {
+- var current_nudge : Dictionary = { "x": "0", "y": "0" }
 
 {{ Missing Description }}
 
 
 
 ### var current_di
-- var current_di : Dictionary = {
+- var current_di : Dictionary = { "x": "0", "y": "0" }
 
 {{ Missing Description }}
 
 
 
 ### var last_vel
-- var last_vel : Dictionary = {
+- var last_vel : Dictionary = { "x": "0", "y": "0" }
 
 {{ Missing Description }}
 
 
 
 ### var last_aerial_vel
-- var last_aerial_vel : Dictionary = {
+- var last_aerial_vel : Dictionary = { "x": "0", "y": "0" }
 
 {{ Missing Description }}
 
@@ -2933,14 +2937,14 @@ How many frames it has been since the last turn pick. Resets back to `0` when ei
 
 
 ### const GUTS_REDUCTIONS
-- const GUTS_REDUCTIONS : Dictionary = {
+- const GUTS_REDUCTIONS : Dictionary = { "1.0": "1.0" }
 
 {{ Missing Description }}
 
 
 
 ### const GUTS_REDUCTIONS_OLD
-- const GUTS_REDUCTIONS_OLD : Dictionary = {
+- const GUTS_REDUCTIONS_OLD : Dictionary = { "1": "1", "0.70": "0.90", "0.60": "0.80", "0.50": "0.70", "0.40": "0.60", "0.30": "0.55", "0.20": "0.52", "0.10": "0.50" }
 
 {{ Missing Description }}
 
