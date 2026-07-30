@@ -15,21 +15,21 @@
 ### var MAX_HEALTH
 - var MAX_HEALTH : int = 1500
 
-{{ Missing Description }}
+The Fighter's maximum health. The UI adds an extra `0` to HP and Damage for visual flare.
 
 
 
 ### var parry_combo_scaling
-- var parry_combo_scaling : UNKNOWN_TYPE = PARRY_COMBO_SCALING
+- var parry_combo_scaling : fixed = PARRY_COMBO_SCALING
 
-{{ Missing Description }}
+The combo-scaling multiplier applied after a normal parry.
 
 
 
 ### var burst_parry_combo_scaling
-- var burst_parry_combo_scaling : UNKNOWN_TYPE = BURST_PARRY_COMBO_SCALING
+- var burst_parry_combo_scaling : fixed = BURST_PARRY_COMBO_SCALING
 
-{{ Missing Description }}
+The combo-scaling multiplier applied after parrying a burst.
 
 
 
@@ -78,35 +78,35 @@
 ### var num_air_movements
 - export var num_air_movements : int = 2
 
-{{ Missing Description }}
+The max amount of air options available to the Fighter.
 
 
 
 ### var lose_one_air_option_in_neutral
 - export var lose_one_air_option_in_neutral : bool = true
 
-{{ Missing Description }}
+If the Fighter should lose `1` air option in neutral. That air option will return once the Fighter is in combo.
 
 
 
 ### var use_air_option_bar
 - export var use_air_option_bar : bool = false
 
-{{ Missing Description }}
+If the Fighter should have a bar instead of separate air options.
 
 
 
 ### var air_option_bar_max
 - export var air_option_bar_max : int = 100
 
-{{ Missing Description }}
+The Fighter's air option bar's max value.
 
 
 
 ### var air_option_bar
 - export var air_option_bar : int = 0
 
-{{ Missing Description }}
+The starting value of the Fighter's air option bar.
 
 
 
@@ -127,56 +127,56 @@
 ### var air_option_bar_name
 - export var character_portrait2 : Texture = null
 
-{{ Missing Description }}
+The text UI displaying air options.
 
 
 
 ### var you_label
 - var you_label : Node = $YouLabel
 
-{{ Missing Description }}
+The node indicating which Fighter you control. Displays `You` above the Fighter.
 
 
 
 ### var actionable_label
 - var actionable_label : Node = $ActionableLabel
 
-{{ Missing Description }}
+The node displaying the number of frames until the Fighter is actionable.
 
 
 
 ### var quitter_label
 - var quitter_label : Node = $"%QuitterLabel"
 
-{{ Missing Description }}
+The node indicating which Fighter's player quit the game. Displays `QUITTER` above the left Fighter.
 
 
 
 ### var velocity_label_container
 - var velocity_label_container : Node = $VelocityLabelContainer
 
-{{ Missing Description }}
+The node that displays the Fighter's current velocity under them.
 
 
 
 ### var grounded_indicator
 - var grounded_indicator : Node = $GroundedIndicator
 
-{{ Missing Description }}
+The node that has 2 arrows pointing to the ground, indicating the Fighter has been grounded.
 
 
 
 ### var block_frame_label
 - var block_frame_label : Node = $BlockFrameLabel
 
-{{ Missing Description }}
+The node displaying text above the Fighter, indicating what parry timing block needs to be to successfully parry.
 
 
 
 ### var hit_frame_label
 - var hit_frame_label : Node = $HitFrameLabel
 
-{{ Missing Description }}
+The node displaying text above the Fighter, indicating what frame the Fighter will get hit by.
 
 
 
@@ -225,28 +225,28 @@
 ### var damage_taken_modifier
 - export var damage_taken_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier of the damage the Fighter will take.
 
 
 
 ### var knockback_taken_modifier
 - export var knockback_taken_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier of knockback the Fighter will take.
 
 
 
 ### var di_modifier
 - export var di_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier of DI scaling the Fighter can use.
 
 
 
 ### var num_feints
 - export var num_feints : int = 2
 
-{{ Missing Description }}
+The amount of Free Cancels the Fighter has access to.
 
 
 
@@ -281,35 +281,35 @@
 ### var global_damage_modifier
 - var global_damage_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier for damage taken for all Fighters. The calculation is separate from the base `damage_taken_modifier`, thus will be applied on top of it.
 
 
 
 ### var global_hitstun_modifier
 - var global_hitstun_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier for hitstun applied to all Fighters.
 
 
 
 ### var global_hitstop_modifier
 - var global_hitstop_modifier : fixed = "1.0"
 
-{{ Missing Description }}
+The multiplier for hitstop applied to all Fighters.
 
 
 
 ### var min_di_scaling
 - var min_di_scaling : fixed = "1.0"
 
-{{ Missing Description }}
+The minimum multiplier the DI wheel of the Fighter can reach.
 
 
 
 ### var max_di_scaling
 - var max_di_scaling : fixed = "6.0"
 
-{{ Missing Description }}
+The maximum multiplier the DI wheel of the Fighter can reach.
 
 
 
@@ -337,7 +337,7 @@
 ### var opponent
 - var opponent : UNKNOWN_TYPE
 
-{{ Missing Description }}
+Reference to the enemy Fighter.
 
 
 
@@ -442,7 +442,7 @@
 ### var game_over
 - var game_over : bool = false
 
-{{ Missing Description }}
+Tracks when the game has concluded. Becomes `true` once either player's [hp](#var-hp) reaches `0`.
 
 
 
@@ -461,9 +461,9 @@
 
 
 ### var applied_style
-- var applied_style : UNKNOWN_TYPE = null
+- var applied_style : Dictionary = null
 
-{{ Missing Description }}
+Contains a dictionary of the Fighter's style data (if equipped).
 
 
 
@@ -491,7 +491,7 @@
 ### var touching_wall
 - var touching_wall : bool = false
 
-{{ Missing Description }}
+Whether or not the Fighter is currently next to either wall.
 
 
 
@@ -505,7 +505,7 @@
 ### var touch_of_death
 - var touch_of_death : bool = true
 
-{{ Missing Description }}
+Whether or not the Fighter defeated the [opponent](#var-opponent) in one combo. Becomes false once combo resets, and the [opponent](#var-opponent) is still alive.
 
 
 
@@ -526,14 +526,14 @@
 ### var colliding_with_opponent
 - var colliding_with_opponent : bool = true
 
-{{ Missing Description }}
+Becomes `true` when the Fighter's `hurtbox` is overlapping with the [opponent](#var-opponent)'s `hurtbox`.
 
 
 
 ### var air_movements_left
 - var air_movements_left : int = 0
 
-{{ Missing Description }}
+The current amount of air options the Fighter has access to. Becomes [num_air_movements](#var-num_air_movements) once the Fighter becomes grounded.
 
 
 
@@ -561,14 +561,14 @@
 ### var got_parried
 - var got_parried : bool = false
 
-{{ Missing Description }}
+Becomes `true` when the [opponent](#var-opponent) perfect parries any of the Fighter's attacks.
 
 
 
 ### var got_blocked
 - var got_blocked : bool = false
 
-{{ Missing Description }}
+Unlike `got_parried`, becomes `true` when the [opponent](#var-opponent) blocks any of the Fighter's attacks.
 
 
 
@@ -582,7 +582,7 @@
 ### var di_enabled
 - var di_enabled : bool = true
 
-{{ Missing Description }}
+A match setting of whether or not the Fighter has access to the DI Wheel.
 
 
 
@@ -603,28 +603,28 @@
 ### var turbo_mode
 - var turbo_mode : bool = false
 
-{{ Missing Description }}
+A match setting of whether or not the Fighters can hitcancel on most of their attacks.
 
 
 
 ### var extremely_turbo_mode
 - var extremely_turbo_mode : bool = false
 
-{{ Missing Description }}
+A match setting where along having the effects of [turbo_mode](#var-turbo_mode), also gives the Fighters access to all moves that they can have.
 
 
 
 ### var infinite_resources
 - var infinite_resources : bool = false
 
-{{ Missing Description }}
+A match setting where both Fighters have infinite [super_meter](#var-super_meter), [supers_available](#var-supers_available), and [air_movements_left](#var-air_movements_left).
 
 
 
 ### var one_hit_ko
 - var one_hit_ko : bool = false
 
-{{ Missing Description }}
+A match setting where both Fighter's [MAX_HEALTH](#var-MAX_HEALTH) to `1`.
 
 
 
@@ -680,7 +680,7 @@
 ### var hp
 - var hp : int = 0
 
-{{ Missing Description }}
+The Fighter's current health. The UI adds an extra `0` to HP and Damage for visual flare. Becomes [MAX_HEALTH](#var-MAX_HEALTH) at the start of the game.
 
 
 
@@ -694,7 +694,7 @@
 ### var supers_available
 - var supers_available : int = 0
 
-{{ Missing Description }}
+The Fighter's current super level. Can't go higher than [MAX_SUPERS](#const-MAX_SUPERS).
 
 
 
@@ -757,7 +757,7 @@
 ### var turn_frames
 - var turn_frames : int = 0
 
-{{ Missing Description }}
+How many frames it has been since the last turn pick. Resets back to `0` when either Fighter is picking a move.
 
 
 
