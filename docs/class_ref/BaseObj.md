@@ -791,6 +791,7 @@ Gets the current facing of the object and returns it as a string `"Left"` or `"R
 Gets the [`Fighter`](class_ref/Fighter) object with the opposing id of this object.
 
 
+
 ### func get_fighter
 - func get_fighter() -> Fighter
 
@@ -826,11 +827,10 @@ Returns the distance from this object to `object` as a [`fixed number string`](c
 Spawns an object
 
 - `projectile`: What you're spawning
-- `pos_x`: `y` position you wish to spawn it
-- `pos_y`: `x` position you wish to spawn it
-  - **NOTE**: This is affected by `relative` and `local`
-- `relative`: If the positions you inputted are affected by the direction the player is currently facing.
-  - **NOTE**: Multiplies the value by `get_facing_int()`
+- `pos_x`: spawn `x` position
+- `pos_y`: spawn `y` position
+  - **NOTE**: `x_pos` and `y_pos` are affected by `relative` and `local`
+- `relative`: Multiplies `x_pos` by `get_facing_int()` if `true` so that it flips with the creators facing position.
 - `data`: Data you wish to pass to the projectile.
   - **NOTE**: This needs to be coded in if you wish to use this, but it is commonly used to pass velocities to the projectile.
 - `local`: Whether or not the position is relative to the fighter or to their global position. While relative to fighter (0,0) is the bottom center of the fighter. While relative to global position (0,0) the bottom center of the stage.
